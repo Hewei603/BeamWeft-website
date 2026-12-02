@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c100d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="BeamWeft · 激光光学仿真工作台与 AI 工具箱">
+  <meta property="og:description" content="51 项确定性激光物理求解器、多段全链路光路画布与出版级光学可视化。支持 Windows 原生桌面版及 Agent Toolkit。">
+  <meta name="description" content="BeamWeft 激光光学仿真工作台与 Agent Toolkit。搭建多段全链路光路，直连 51 项确定性激光物理求解器，下载 Windows 桌面客户端或接入 AI 工具箱。">
+  <title>BeamWeft · 激光光学仿真工作台</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/barlowcondensed-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./scan.css">
+  <link rel="stylesheet" href="./instrument.css">
+  <link rel="stylesheet" href="./field.css">
+  <link rel="stylesheet" href="./pointer-optics.css">
+  <noscript><style>#laboratory { display: none }</style></noscript>
+  <script type="module" src="./optical-scene.js"></script>
+  <script type="module" src="./instrument.js"></script>
+  <script type="module" src="./site.js"></script>
+  <script type="module" src="./scan.js"></script>
+  <script type="module" src="./cinema.js"></script>
+  <script type="module" src="./field.js"></script>
+  <script type="module" src="./pointer-optics.js"></script>
+  <script type="module" src="./hero-stage.js"></script>
+<link rel="canonical" href="https://beamweft.com/">
+  <meta property="og:url" content="https://beamweft.com/">
+  <meta property="og:image" content="https://beamweft.com/assets/hero/laser-still.webp">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 50 40"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 29 16 10h10l-7 12h8l7-12h10L33 29H22l5-8"/><path d="M10 29h7"/></g></symbol>
+  <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="code-icon" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></symbol>
+  <symbol id="expand-icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="play-icon" viewBox="0 0 24 24"><path d="m8 5 10 7-10 7z"/></symbol>
+  <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+</svg>
+<header class="top" id="top">
+  <div class="nav-shell">
+    <a class="wordmark" href="#top" aria-label="BeamWeft 回首页"><svg aria-hidden="true"><use href="#mark"/></svg><span>BeamWeft</span></a>
+    <nav aria-label="主导航"><a href="#workbench">工作台</a><a href="#downloads">产品下载</a><a href="#purchase">购买与试用</a></nav>
+    <button class="motion-control" type="button" data-motion hidden aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg><span>暂停动效</span></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title" data-optical-hero data-optical-path=".24,.565,.99,.467" data-optical-path-mobile="0,.557,.985,.465">
+    <div class="hero-art"><picture><source media="(max-width: 720px)" srcset="./assets/optic-assembly-mobile.webp"><img src="./assets/optic-assembly.webp" alt="" data-optical-art width="1914" height="822" fetchpriority="high"></picture>
+      <video muted loop playsinline preload="none" aria-hidden="true" data-optical-film data-desktop="./assets/optic-motion.mp4" data-mobile="./assets/optic-motion-mobile.mp4"></video>
+    </div>
+    <div data-optical-scan aria-hidden="true"></div>
+    <canvas class="scene" data-optical-scene aria-hidden="true"></canvas>
+    <div class="laser-stage" data-laser-stage aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-mark" aria-hidden="true"></span>51 项确定性激光物理求解器 · 全链路仿真</p>
+        <h1 id="hero-title" aria-label="BeamWeft"><span aria-hidden="true">BEAM</span><i aria-hidden="true">WEFT</i></h1>
+        <p class="hero-lede">从一束光，到一套光学系统。</p>
+        <p class="hero-desc">在独立桌面工作台搭建多段全链路光路，或直接接入你常用的 AI Agent，在聊天框里完成谐振腔、热透镜、非线性倍频计算与出版级出图。</p>
+        <div class="hero-actions">
+          <a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 桌面版</a>
+          <a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>获取 AI 工具箱</a>
+          <a class="btn ghost" href="#purchase">微信购买 / 申请试用</a>
+        </div>
+      </div>
+      <button type="button" class="scan-toggle" data-scan-toggle aria-pressed="false" hidden>扫描镜组</button>
+    </div>
+  </section>
+  <section class="telemetry-bar" aria-label="核心物理与系统指标">
+    <div class="container telemetry-grid">
+      <div class="telem-cell"><strong lang="en">51</strong><span>确定性激光与光学求解器</span></div>
+      <div class="telem-cell"><strong lang="en">≤ 8×10⁻¹⁶</strong><span>双精度解析基准精度</span></div>
+      <div class="telem-cell"><strong lang="en">808 → 355 nm</strong><span>多段非线性全链路与 2D 场</span></div>
+      <div class="telem-cell"><strong lang="en">ED25519</strong><span>纯本地离线计算与授权</span></div>
+    </div>
+  </section>
+  <section class="lab section" id="laboratory" aria-label="谐振腔互动演示">
+    <canvas class="ambient-field" data-field="cavity" aria-hidden="true"></canvas>
+    <div class="container">
+      <div data-instrument></div>
+    </div>
+  </section>
+  <section class="bench section" id="workbench" aria-labelledby="bench-title">
+    <div class="container">
+      <div class="section-top"><p class="section-label" lang="en">THE WORKBENCH &amp; VISUALS</p><span class="section-rule"></span></div>
+      <div class="bench-grid">
+        <div class="bench-copy"><h2 id="bench-title">回到你的<br><span>实验台。</span></h2>
+          <p class="body-intro">单段谐振腔与 808→1064→532→355 nm 多段全链路统一在同一画布；双精度确定性光学内核，手工编辑、内置 Agent 与独立 AI 工具箱共用同一 <code>.beamweft</code> 工程。</p>
+          <div class="views" role="group" aria-label="选择软件与出图实拍画面" hidden>
+            <button type="button" data-view="overview" aria-pressed="true">全链路光路<span lang="en">SYSTEM</span></button>
+            <button type="button" data-view="mirror" aria-pressed="false">元件参数抽屉<span lang="en">OPTIC</span></button>
+            <button type="button" data-view="agent" aria-pressed="false">Agent 同屏协作<span lang="en">AGENT</span></button>
+            <button type="button" data-view="toolkit" aria-pressed="false">工具箱自动出图<span lang="en">TOOLKIT</span></button>
+          </div>
+        </div>
+        <figure class="bench-figure"><div class="screen"><a class="screen-link" href="./assets/workbench.webp" data-enlarge aria-label="放大全链路光路截图"><img src="./assets/workbench.webp" width="1024" height="576" loading="lazy" alt="BeamWeft 工作台中的 808 到 355 nm 多段全链路光路、光谱着色光束包络与仿真结果" data-work-image><span class="zoom-label"><svg class="icon" aria-hidden="true"><use href="#expand-icon"/></svg>放大</span></a></div>
+          <figcaption><span class="photo-dot"></span><span data-caption aria-live="polite" aria-atomic="true">全链路光路 · 808→1064→532→354.67 nm 调 Q 倍频和频整机</span><span class="image-type">软件实拍</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="downloads section" id="downloads" aria-labelledby="downloads-title">
+    <canvas class="ambient-field" data-field="diffraction" aria-hidden="true"></canvas>
+    <div class="container"><div class="section-top"><p class="section-label" lang="en">TWO EDITIONS</p><span class="section-rule"></span></div>
+      <div class="section-intro"><h2 id="downloads-title">选择你的<span>工作方式。</span></h2><p>同一套 51 项确定性激光物理引擎，提供独立桌面客户端与 Agent 工具箱两种形态，工程文件双向互通。</p></div>
+      <div class="product-list">
+        <article class="product"><div class="product-text"><p class="product-meta" lang="en">DESKTOP <span>/</span> WINDOWS x64</p><h3>BeamWeft</h3><p>原生 Windows 桌面客户端（双击 <code>.exe</code> 安装启动，无需命令行）。包含暗色全链路光学画布、51 项物理求解器、元件库与文献复核，以及可随时接力的内置 Agent。</p></div>
+          <div class="product-foot"><a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 版</a><a class="text-link" href="#purchase">微信购买 / 申请试用</a><p>Windows x64 安装程序 · 内含计算运行时<br>导入设备许可证后可离线计算<br><a class="text-link" href="https://beamweft.com/#purchase">购买桌面授权</a></p></div></article>
+        <article class="product"><div class="product-text"><p class="product-meta" lang="en">AGENT TOOLKIT 0.3 <span>/</span> MCP + SKILL</p><h3>BeamWeft <em>AI 工具箱</em></h3><p>把 51 项物理求解器与出版级光学出图模块一键装进 Antigravity、Codex、Claude Code、WorkBuddy、TRAE 或 DeepSeek Harness——把任务资料丢进文件夹，聊天框即唯一入口。</p></div>
+          <div class="product-foot"><a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>查看与获取 AI 工具箱</a><a class="text-link" href="./skills/beamweft-agent-toolkit/">支持宿主、命令与示例图</a></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="purchase section" id="purchase" aria-labelledby="purchase-title">
+    <div class="container">
+      <div class="section-top"><p class="section-label" lang="en">LICENSING &amp; TRIAL</p><span class="section-rule"></span></div>
+      <div class="section-intro"><h2 id="purchase-title">离线授权与<span>一对一获取。</span></h2><p>Ed25519 非对称加密离线证书，科研内网断网可用，光学模型与实验数据全程留在你自己的电脑上。</p></div>
+      <div class="purchase-grid">
+        <div class="tier-list">
+          <article class="tier-card">
+            <p class="tier-tag" lang="en">AGENT TOOLKIT</p>
+            <h3>AI 工具箱 · 个人授权</h3>
+            <p>解锁 11 项 MCP/CLI 工具、全部 51 项确定性求解器、出版级 SVG/PNG 自动出图与 <code>.beamweft</code> 工程导出，适合习惯在 Agent 对话框中推进仿真的硕博生与研发工程师。</p>
+          </article>
+          <article class="tier-card featured">
+            <p class="tier-tag" lang="en">BUNDLE · RECOMMENDED</p>
+            <h3>桌面工作台 + AI 工具箱 · 套装</h3>
+            <p>同一台电脑导入一次 <code>.beamlicense</code> 证书即可同时解锁 Windows 桌面端与 AI 工具箱——Agent 批量算完后直接双击 <code>.beamweft</code> 在桌面端精细微调，效率最高。</p>
+          </article>
+          <article class="tier-card">
+            <p class="tier-tag" lang="en">LAB / TEAM</p>
+            <h3>课题组 / 实验室多席位授权</h3>
+            <p>支持 5 席及以上的实验室集中授权与专属技术答疑，按台签发离线设备证书，满足高校课题组与企业研发部门的长期稳定使用与续期管理。</p>
+          </article>
+        </div>
+        <aside class="wechat-card" aria-label="微信联系购买与申请试用">
+          <p class="product-meta" lang="en">DIRECT CONTACT <span>/</span> WECHAT</p>
+          <h3>添加微信购买或免费试用</h3>
+          <p class="wechat-lead">支持先领 <strong>短期免费体验证</strong>，在你自己的光学任务上跑通满意再下单。</p>
+          <div class="wechat-box">
+            <div><span class="wechat-label">作者微信号（同手机号）</span><strong class="wechat-id" id="wechat-id">13716482732</strong></div>
+            <button type="button" class="btn primary wechat-copy-btn" data-copy-wechat="13716482732"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>复制微信号</button>
+          </div>
+          <ol class="step-list">
+            <li><span>01</span><div><strong>下载并安装软件</strong>：先在本页下载桌面版或 AI 工具箱（未激活即可打开查看本机设备码）。</div></li>
+            <li><span>02</span><div><strong>复制本机设备码</strong>：桌面端在「设置 → 桌面版授权」复制，工具箱运行 <code>--license-status</code> 查看 <code>BW1-...</code> 码。</div></li>
+            <li><span>03</span><div><strong>加微信备注「BeamWeft」</strong>：发送你的方向与 <code>BW1-...</code> 设备码，获取最新报价、申请试用或完成付款。</div></li>
+            <li><span>04</span><div><strong>导入 <code>.beamlicense</code> 即用</strong>：收到签名证书后一键导入，此后可完全离线计算；软件不控制真实激光硬件，在线大模型 API 费用由所用服务商结算。</div></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container footer-inner"><a class="wordmark" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>BeamWeft</span></a><nav aria-label="页脚"><a href="#workbench">工作台</a><a href="#downloads">产品下载</a><a href="./skills/beamweft-agent-toolkit/">AI 工具箱</a><a href="#purchase">微信购买</a><a href="#top">回到顶部</a></nav></div></footer>
+<div class="copy-toast" role="status" aria-live="polite" data-copy-toast></div>
+<dialog class="lightbox" aria-label="查看原始工作台截图"><button type="button" class="dialog-close"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>关闭</button><img alt="" data-light-image><p data-light-caption></p></dialog>
+</body>
+</html>

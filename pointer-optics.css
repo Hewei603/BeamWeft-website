@@ -1,0 +1,47 @@
+/* Shared optics for a real pointer. All feedback layers stay outside the hit tree. */
+.po-loupe,.po-field,.po-tail,.po-impulse{pointer-events:none!important;user-select:none}
+.po-loupe[hidden],.po-field[hidden],.po-tail[hidden]{display:none}
+.po-loupe{
+  position:absolute;left:0;top:0;z-index:-1;
+  inline-size:var(--po-d);block-size:var(--po-d);
+  border-radius:50%;isolation:isolate;
+  box-shadow:0 5px 19px #0207039c,0 0 0 1px #c0edbc94,0 0 0 3px #101c16b8,0 0 0 4px #91cebf55;
+}
+.po-glass{width:100%;height:100%;display:block;border-radius:50%;background:#0c160f}
+.po-loupe:before,.po-loupe:after{content:'';position:absolute;inset:0;border-radius:inherit}
+.po-loupe:before{
+  background:radial-gradient(ellipse at 28% 11%,#e7ffe02b,transparent 32%),linear-gradient(132deg,#85ddc809,transparent 60%,#b6c9c718);
+  box-shadow:inset 0 0 0 1px #e0ffd991,inset 3px 2px 5px #93d7ff38,inset -3px -2px 7px #c0fd5940,inset 0 0 11px #091b15;
+}
+.po-loupe:after{
+  inset:-2px;padding:2px;
+  background:conic-gradient(from 24deg,transparent 8%,#9af9f4 16%,transparent 29% 45%,#d6ff93 54%,transparent 65% 80%,#fffbd292 91%,transparent);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+.po-reticle{position:absolute;inset:10px;border-radius:50%;opacity:.7;background:
+  linear-gradient(#dfefc9,#dfefc9) top center / 1px 5px no-repeat,
+  linear-gradient(#c2e1d2,#c2e1d2) bottom center / 1px 5px no-repeat,
+  linear-gradient(#d6efbc,#d6efbc) left center / 5px 1px no-repeat,
+  linear-gradient(#e6ffaf,#e6ffaf) right center / 5px 1px no-repeat}
+.po-scale{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);padding:1px 5px;
+  font:10px/1.25 var(--mono,monospace);letter-spacing:.08em;background:#0b1410c9;color:#e4f7c7;border-radius:2px}
+.po-field{
+  position:fixed;left:0;top:0;z-index:16;overflow:hidden;
+  border-radius:var(--po-radius,1px);
+  background:radial-gradient(100px 63px at var(--po-x) var(--po-y),#d0ff921f,#abfff80a 49%,transparent 100%);
+}
+.po-field:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:radial-gradient(90px at var(--po-x) var(--po-y),#dbffb6e8,#9be5d3a1 34%,transparent);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.po-field[data-primary]{background:radial-gradient(85px at var(--po-x) var(--po-y),#fff8,#efffe72c 43%,transparent)}
+.po-field[data-picture]{background:none}
+.po-tail{position:fixed;inset:0;width:100%;height:100%;z-index:17;overflow:hidden;fill:none}
+.po-tail polyline{stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.po-impulse{position:fixed;left:var(--po-x);top:var(--po-y);z-index:18;width:12px;height:12px;margin:-6px 0 0 -6px;
+  border-radius:50%;border:1px solid #d9ffac;box-shadow:0 0 0 1px #9bebd26e;animation:po-refraction .48s ease-out both}
+@keyframes po-refraction{0%{transform:scale(.32);opacity:.6}74%{opacity:.25}100%{transform:scale(2.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.po-loupe,.po-field,.po-tail,.po-impulse{display:none!important}}
+html[data-motion=off] :is(.po-loupe,.po-field,.po-tail,.po-impulse){display:none!important}
+@media(forced-colors:active){.po-loupe,.po-field,.po-tail,.po-impulse{display:none!important}}
+

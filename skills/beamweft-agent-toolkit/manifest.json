@@ -1,0 +1,55 @@
+{
+  "version": "0.3.0",
+  "delivery": "public",
+  "platform": "Windows",
+  "prerequisites": "Windows PowerShell, Python 3.11+ or winget",
+  "public_url": "https://beamweft.com/skills/beamweft-agent-toolkit/",
+  "purchase_url": null,
+  "price_label": null,
+  "download_url": "https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz",
+  "hosts": [
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "mode": "auto",
+      "command": "$p = Join-Path $env:TEMP ('BeamWeft-' + [guid]::NewGuid() + '.pyz'); curl.exe --proto '=https' --proto-redir '=https' -fsSL -o $p -- 'https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz'; if ($LASTEXITCODE -ne 0) { throw 'Installer download failed.' }; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '2f220ed89968d487ad383a73061ce5efddc136e9f208bdfc14ba1bfe808e4f24') { throw 'Installer SHA-256 mismatch. Download the current official release.' }; py -3 $p --agent antigravity"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "mode": "auto",
+      "command": "$p = Join-Path $env:TEMP ('BeamWeft-' + [guid]::NewGuid() + '.pyz'); curl.exe --proto '=https' --proto-redir '=https' -fsSL -o $p -- 'https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz'; if ($LASTEXITCODE -ne 0) { throw 'Installer download failed.' }; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '2f220ed89968d487ad383a73061ce5efddc136e9f208bdfc14ba1bfe808e4f24') { throw 'Installer SHA-256 mismatch. Download the current official release.' }; py -3 $p --agent codex"
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "mode": "auto",
+      "command": "$p = Join-Path $env:TEMP ('BeamWeft-' + [guid]::NewGuid() + '.pyz'); curl.exe --proto '=https' --proto-redir '=https' -fsSL -o $p -- 'https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz'; if ($LASTEXITCODE -ne 0) { throw 'Installer download failed.' }; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '2f220ed89968d487ad383a73061ce5efddc136e9f208bdfc14ba1bfe808e4f24') { throw 'Installer SHA-256 mismatch. Download the current official release.' }; py -3 $p --agent claude"
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "mode": "auto",
+      "command": "$p = Join-Path $env:TEMP ('BeamWeft-' + [guid]::NewGuid() + '.pyz'); curl.exe --proto '=https' --proto-redir '=https' -fsSL -o $p -- 'https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz'; if ($LASTEXITCODE -ne 0) { throw 'Installer download failed.' }; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '2f220ed89968d487ad383a73061ce5efddc136e9f208bdfc14ba1bfe808e4f24') { throw 'Installer SHA-256 mismatch. Download the current official release.' }; py -3 $p --agent workbuddy"
+    },
+    {
+      "id": "trae",
+      "name": "TRAE",
+      "mode": "manual",
+      "command": "$p = Join-Path $env:TEMP ('BeamWeft-' + [guid]::NewGuid() + '.pyz'); curl.exe --proto '=https' --proto-redir '=https' -fsSL -o $p -- 'https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz'; if ($LASTEXITCODE -ne 0) { throw 'Installer download failed.' }; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '2f220ed89968d487ad383a73061ce5efddc136e9f208bdfc14ba1bfe808e4f24') { throw 'Installer SHA-256 mismatch. Download the current official release.' }; py -3 $p --agent trae"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek Harness",
+      "mode": "manual",
+      "command": "$p = Join-Path $env:TEMP ('BeamWeft-' + [guid]::NewGuid() + '.pyz'); curl.exe --proto '=https' --proto-redir '=https' -fsSL -o $p -- 'https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz'; if ($LASTEXITCODE -ne 0) { throw 'Installer download failed.' }; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '2f220ed89968d487ad383a73061ce5efddc136e9f208bdfc14ba1bfe808e4f24') { throw 'Installer SHA-256 mismatch. Download the current official release.' }; py -3 $p --agent deepseek"
+    },
+    {
+      "id": "generic",
+      "name": "MCP",
+      "mode": "manual",
+      "command": "$p = Join-Path $env:TEMP ('BeamWeft-' + [guid]::NewGuid() + '.pyz'); curl.exe --proto '=https' --proto-redir '=https' -fsSL -o $p -- 'https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz'; if ($LASTEXITCODE -ne 0) { throw 'Installer download failed.' }; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '2f220ed89968d487ad383a73061ce5efddc136e9f208bdfc14ba1bfe808e4f24') { throw 'Installer SHA-256 mismatch. Download the current official release.' }; py -3 $p --agent other"
+    }
+  ],
+  "sha256": "2f220ed89968d487ad383a73061ce5efddc136e9f208bdfc14ba1bfe808e4f24"
+}

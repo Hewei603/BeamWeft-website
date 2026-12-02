@@ -1,0 +1,76 @@
+[data-optical-scan] {
+  position: absolute;
+  z-index: -4;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  --scan-position: 116%;
+  --scan-lean: clamp(10px, 3.3vw, 56px);
+}
+[data-optical-scan][data-visible] { visibility: visible; }
+.scan-surface,
+[data-optical-scan]::before,
+[data-optical-scan]::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scan-surface {
+  display: block;
+  clip-path: polygon(
+    calc(var(--scan-position) + var(--scan-lean)) 0, 100% 0, 100% 100%,
+    calc(var(--scan-position) - var(--scan-lean)) 100%
+  );
+}
+[data-optical-scan][data-sweeping]::before,
+[data-optical-scan][data-sweeping]::after { content: ""; z-index: 1; }
+[data-optical-scan]::before {
+  background: linear-gradient(180deg, transparent 1%, #88f5b81f 21%, #cbffc55e 50%, #88f5b821 80%, transparent 99%);
+  clip-path: polygon(
+    calc(var(--scan-position) + var(--scan-lean)) 0,
+    calc(var(--scan-position) + var(--scan-lean) + 14px) 0,
+    calc(var(--scan-position) - var(--scan-lean) + 14px) 100%,
+    calc(var(--scan-position) - var(--scan-lean)) 100%
+  );
+}
+[data-optical-scan]::after {
+  background: linear-gradient(180deg, transparent, #b5f9af 16%, #f0ffdf 52%, #a3e3ae 84%, transparent);
+  clip-path: polygon(
+    calc(var(--scan-position) + var(--scan-lean) - 1px) 0,
+    calc(var(--scan-position) + var(--scan-lean) + 1px) 0,
+    calc(var(--scan-position) - var(--scan-lean) + 1px) 100%,
+    calc(var(--scan-position) - var(--scan-lean) - 1px) 100%
+  );
+}
+[data-scan-toggle] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  margin: 0 0 10px auto;
+  padding: 3px 12px;
+  border: 1px solid #798d718f;
+  border-radius: 2px;
+  background: #0b130ee6;
+  color: #dfecd5;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+[data-scan-toggle]::before {
+  content: "";
+  width: 15px;
+  height: 13px;
+  color: #c7fc63;
+  background:
+    linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat,
+    linear-gradient(currentColor,currentColor) left top / 4px 1px no-repeat,
+    linear-gradient(currentColor,currentColor) right top / 4px 1px no-repeat,
+    linear-gradient(currentColor,currentColor) left bottom / 4px 1px no-repeat,
+    linear-gradient(currentColor,currentColor) right bottom / 4px 1px no-repeat;
+  border-inline: 1px solid currentColor;
+}
+[data-scan-toggle]:hover,
+[data-scan-toggle][aria-pressed=true] { border-color: #bded83; color: #eaffdb; background: #1d2d1a; }
+[data-scan-toggle][aria-pressed=true]::before { color: #92ede4; }
+@media (max-width: 720px) {
+  [data-scan-toggle] { min-height: 38px; margin-bottom: 5px; }
+}
