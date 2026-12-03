@@ -24,62 +24,67 @@ applyMotion();
 if (document.readyState !== 'complete') window.addEventListener('load', applyMotion, {once:true});
 
 const views = {
-  overview: {src:'./assets/workbench.webp', caption:'全链路光路 · 808→1064→532→354.67 nm 调 Q 倍频和频整机', alt:'BeamWeft 工作台中的 808 到 355 nm 多段全链路光路、光谱着色光束包络与仿真结果'},
-  mirror: {src:'./assets/mirror.webp', caption:'元件参数抽屉 · 选中 LBO 晶体直接微调整机坐标与物理参数', alt:'BeamWeft 暗色工作台打开右侧属性抽屉查看与微调 LBO 晶体坐标和长度'},
-  agent: {src:'./assets/agent.webp', caption:'Agent 同屏协作 · 左侧改光路，右侧直接交给内置 Agent 分析推演', alt:'BeamWeft 左侧全链路光学画布与右侧工程对话 Agent 同屏协作界面'},
-  toolkit: {src:'./assets/toolkit-overview.webp', caption:'AI 工具箱全链路出图 · 808→1064→532→354.67 nm 11 节点求解与 355 nm 二维光斑', alt:'BeamWeft Agent Toolkit 自动生成的 808 到 354.67 nm 暗色三栏全链路光学总图与二维光斑热图'}
+  raman: {
+    video: './assets/demo-raman.mp4',
+    poster: './assets/demo-raman.webp',
+    caption: '拉曼全链路 · 1064→1176.8 nm KGW 主动调 Q 热腔、受激拉曼转换与二维 Stokes 接收光斑',
+    alt: '1064 到 1176.8 nm KGW 受激拉曼激光全链路多段光路、沿程光斑半径与接收面二维光斑动态演示',
+  },
+  thermal: {
+    video: './assets/demo-thermal.mp4',
+    poster: './assets/demo-thermal.webp',
+    caption: '热透镜 2D 稳定区 · 1030 nm Yb:YAG 折叠热腔像散演化、双稳区参数图与输出光斑热漂移',
+    alt: '1030 nm Yb:YAG 折叠热腔随热透镜焦距扫描的 T/S 像散光束包络与 2D 稳定区实时动态演示',
+  },
+  pulse: {
+    video: './assets/demo-pulse-tmm.mp4',
+    poster: './assets/demo-pulse-tmm.webp',
+    caption: '调Q放大 × 镀膜 · 10 kHz 主动调 Q 速率方程与 Frantz–Nodvik 饱和放大 + 21 层介质膜 TMM 偏振分光',
+    alt: '主动调 Q 脉冲放大波形演化与 21 层 Ta2O5/SiO2 介质膜随入射角扫描的 TMM s/p 偏振反射谱动态演示',
+  },
+  fresnel: {
+    video: './assets/demo-fresnel.mp4',
+    poster: './assets/demo-fresnel.webp',
+    caption: '2D 菲涅耳衍射 · 515 nm 硬边圆孔 2D 标量 FFT 传播：近场衍射波纹 → 焦面艾里斑 → 远场旁瓣环',
+    alt: '515 nm 硬边圆孔 2D 菲涅耳标量衍射沿程光强热图、横向截面与焦散包络动态演示',
+  },
 };
 const buttons = [...document.querySelectorAll('[data-view]')];
 document.querySelector('.views').hidden = false;
-const image = document.querySelector('[data-work-image]');
+const video = document.querySelector('[data-work-video]');
 const caption = document.querySelector('[data-caption]');
 const full = document.querySelector('[data-enlarge]');
 const dialog = document.querySelector('.lightbox');
-const expanded = dialog.querySelector('img');
-let active = views.overview;
-image.dataset.crop = 'overview';
-let shutter;
-function selectView(key) {
-  if (views[key] === active) return;
-  shutter?.abort();
-  const animate = document.documentElement.dataset.motion !== 'off' && typeof image.animate === 'function' &&
-    typeof image.decode === 'function' && image.complete && image.naturalWidth > 0;
-  const prior = animate ? image.cloneNode(false) : null;
-  if (prior) {
-    prior.removeAttribute('data-work-image');
-    prior.removeAttribute('loading');
-    prior.alt = '';
-    prior.className = 'last-view';
-    image.before(prior);
-    image.style.opacity = '0';
-  }
-  active = views[key];
-  buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.view === key)));
-  image.src = active.src;
-  image.alt = active.alt;
-  image.dataset.crop = key;
-  full.href = active.src;
-  full.setAttribute('aria-label', '放大截图，' + active.caption);
-  caption.textContent = active.caption;
-  if (prior) {
-    const controller = new AbortController();
-    shutter = controller;
-    let opening;
-    controller.signal.addEventListener('abort', () => {
-      opening?.cancel();
-      image.style.opacity = '';
-      prior.remove();
-    }, {once:true});
-    image.decode().then(() => {
-      if (controller.signal.aborted) return;
-      image.style.opacity = '';
-      opening = image.animate([{clipPath:'circle(0% at 54% 52%)'}, {clipPath:'circle(114% at 54% 52%)'}],
-        {duration:560, easing:'cubic-bezier(.19,.76,.3,1)'});
-      return opening.finished;
-    }).catch(() => {}).finally(() => controller.abort());
+const expandedVideo = dialog.querySelector('[data-light-video]');
+let active = views.raman;
+
+function syncWorkVideo() {
+  if (!video) return;
+  if (document.documentElement.dataset.motion === 'off') {
+    video.pause();
+  } else {
+    video.play().catch(() => {});
   }
 }
-window.addEventListener('beamweft:motion', event => { if (!event.detail?.enabled) shutter?.abort(); });
+
+function selectView(key) {
+  if (!views[key] || views[key] === active) return;
+  active = views[key];
+  buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.view === key)));
+  if (video) {
+    video.poster = active.poster;
+    video.src = active.video;
+    video.setAttribute('aria-label', active.alt);
+    video.load();
+    syncWorkVideo();
+  }
+  full.href = active.video;
+  full.setAttribute('aria-label', '放大查看动态演示，' + active.caption);
+  caption.textContent = active.caption;
+}
+window.addEventListener('beamweft:motion', syncWorkVideo);
+syncWorkVideo();
+
 for (const [index, button] of buttons.entries()) {
   button.addEventListener('click', () => selectView(button.dataset.view));
   button.addEventListener('keydown', event => {
@@ -94,11 +99,17 @@ for (const [index, button] of buttons.entries()) {
 full.addEventListener('click', event => {
   if (typeof dialog.showModal !== 'function' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  expanded.src = active.src;
-  expanded.alt = active.alt;
+  if (expandedVideo) {
+    expandedVideo.poster = active.poster;
+    expandedVideo.src = active.video;
+    expandedVideo.setAttribute('aria-label', active.alt);
+    expandedVideo.load();
+    if (document.documentElement.dataset.motion !== 'off') expandedVideo.play().catch(() => {});
+  }
   dialog.querySelector('p').textContent = active.caption;
   dialog.showModal();
 });
+dialog.addEventListener('close', () => { expandedVideo?.pause(); });
 dialog.querySelector('button').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;

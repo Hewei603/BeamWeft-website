@@ -122,8 +122,11 @@ h2 span{color:#aab8a3}
 .screen{background:radial-gradient(ellipse at 50% 50%,#27382c,#131b17 76%);border:1px solid #425142;padding:clamp(9px,1.4vw,26px);position:relative}
 .screen:before,.screen:after{content:'';position:absolute;z-index:1;pointer-events:none;width:16px;height:16px;border-color:#c4d19e;border-style:solid}
 .screen:before{top:-1px;left:-1px;border-width:1px 0 0 1px}.screen:after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
-.screen-link{position:relative;background:#0a1010;display:block;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in}
-.screen-link img{width:100%;height:100%;object-fit:contain}
+.screen-link{position:relative;background:#070b0a;display:block;aspect-ratio:1280/760;overflow:hidden;cursor:zoom-in}
+.screen-link img,.screen-link video{width:100%;height:100%;object-fit:contain;display:block;background:#070b0a}
+.live-badge{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;background:#070b0ae8;color:#c7fc63;border:1px solid #354b32;padding:4px 9px;font:600 11px/1.2 var(--mono);letter-spacing:.07em;pointer-events:none}
+.live-badge i{width:6px;height:6px;border-radius:50%;background:#c7fc63;box-shadow:0 0 8px #c7fc63}
+html[data-motion=off] .live-badge{opacity:.55}
 .zoom-label{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:#0c110ff0;color:#d0ddc8;border:1px solid #586855;padding:4px 8px;font-size:12px}
 .zoom-label .icon{width:13px;height:13px}
 .bench-figure figcaption{display:flex;align-items:center;gap:9px;margin-top:12px;color:#b5bfb0;font-size:13px;line-height:1.5}
@@ -174,7 +177,7 @@ footer{background:#090e0b;border-top:1px solid #30372f}
 .brand-sub{font:400 12px/1 var(--mono);letter-spacing:.08em;color:#8ea187;margin-left:6px}
 .lightbox{color:var(--text);width:fit-content;max-width:96vw;max-height:96svh;border:1px solid var(--hair);padding:44px 12px 10px;background:#101712;overflow:auto}
 .lightbox::backdrop{background:#070a08e8}
-.lightbox img{max-width:min(90vw,calc(96vw - 26px),1440px);max-height:76svh;object-fit:contain;margin:0 auto}
+.lightbox img,.lightbox video{max-width:min(90vw,calc(96vw - 26px),1440px);max-height:76svh;object-fit:contain;margin:0 auto;display:block;background:#070b0a}
 .lightbox p{font-size:14px;color:#bfccba;margin-top:8px}
 .dialog-close{position:absolute;top:6px;right:10px;display:flex;gap:7px;align-items:center;background:transparent;border:1px solid var(--hair);padding:3px 9px}
 .dialog-close .icon{width:14px}

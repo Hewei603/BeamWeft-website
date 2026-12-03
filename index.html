@@ -63,7 +63,7 @@
         <p class="eyebrow"><span class="pulse-mark" aria-hidden="true"></span>51 项确定性激光物理求解器 · 全链路仿真</p>
         <h1 id="hero-title" aria-label="BeamWeft"><span aria-hidden="true">BEAM</span><i aria-hidden="true">WEFT</i></h1>
         <p class="hero-lede">从一束光，到一套光学系统。</p>
-        <p class="hero-desc">在独立桌面工作台搭建多段全链路光路，或直接接入你常用的 AI Agent，在聊天框里完成谐振腔、热透镜、非线性倍频计算与出版级出图。</p>
+        <p class="hero-desc">在独立桌面工作台搭建多段全链路光路，或直接接入你常用的 AI Agent，在聊天框里完成谐振腔、热透镜、调 Q 放大、受激拉曼、薄膜镀膜与二维衍射仿真，并自动交付出版级出图。</p>
         <div class="hero-actions">
           <a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 桌面版</a>
           <a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>获取 AI 工具箱</a>
@@ -77,7 +77,7 @@
     <div class="container telemetry-grid">
       <div class="telem-cell"><strong lang="en">51</strong><span>确定性激光与光学求解器</span></div>
       <div class="telem-cell"><strong lang="en">≤ 8×10⁻¹⁶</strong><span>双精度解析基准精度</span></div>
-      <div class="telem-cell"><strong lang="en">808 → 355 nm</strong><span>多段非线性全链路与 2D 场</span></div>
+      <div class="telem-cell"><strong lang="en">CW · Q-SW · RAMAN</strong><span>谐振腔、调 Q、拉曼、镀膜与 2D 衍射</span></div>
       <div class="telem-cell"><strong lang="en">ED25519</strong><span>纯本地离线计算与授权</span></div>
     </div>
   </section>
@@ -92,16 +92,16 @@
       <div class="section-top"><p class="section-label" lang="en">THE WORKBENCH &amp; VISUALS</p><span class="section-rule"></span></div>
       <div class="bench-grid">
         <div class="bench-copy"><h2 id="bench-title">回到你的<br><span>实验台。</span></h2>
-          <p class="body-intro">单段谐振腔与 808→1064→532→355 nm 多段全链路统一在同一画布；双精度确定性光学内核，手工编辑、内置 Agent 与独立 AI 工具箱共用同一 <code>.beamweft</code> 工程。</p>
-          <div class="views" role="group" aria-label="选择软件与出图实拍画面" hidden>
-            <button type="button" data-view="overview" aria-pressed="true">全链路光路<span lang="en">SYSTEM</span></button>
-            <button type="button" data-view="mirror" aria-pressed="false">元件参数抽屉<span lang="en">OPTIC</span></button>
-            <button type="button" data-view="agent" aria-pressed="false">Agent 同屏协作<span lang="en">AGENT</span></button>
-            <button type="button" data-view="toolkit" aria-pressed="false">工具箱自动出图<span lang="en">TOOLKIT</span></button>
+          <p class="body-intro">不止倍频——从连续折叠热腔与 2D 稳定区、主动调 Q 与 Frantz–Nodvik 脉冲放大、KGW 受激拉曼全链路，到 21 层 TMM 介质膜与 2D 菲涅耳衍射，全部由同一双精度引擎实算驱动，并统一为可编辑的 <code>.beamweft</code> 工程。</p>
+          <div class="views" role="group" aria-label="切换四个不同物理域的动态仿真演示" hidden>
+            <button type="button" data-view="raman" aria-pressed="true">拉曼全链路<span lang="en">RAMAN CHAIN</span></button>
+            <button type="button" data-view="thermal" aria-pressed="false">热透镜 2D 稳定区<span lang="en">THERMAL 2D</span></button>
+            <button type="button" data-view="pulse" aria-pressed="false">调Q放大 × 镀膜<span lang="en">PULSE · TMM</span></button>
+            <button type="button" data-view="fresnel" aria-pressed="false">2D 菲涅耳衍射<span lang="en">FRESNEL FFT</span></button>
           </div>
         </div>
-        <figure class="bench-figure"><div class="screen"><a class="screen-link" href="./assets/workbench.webp" data-enlarge aria-label="放大全链路光路截图"><img src="./assets/workbench.webp" width="1024" height="576" loading="lazy" alt="BeamWeft 工作台中的 808 到 355 nm 多段全链路光路、光谱着色光束包络与仿真结果" data-work-image><span class="zoom-label"><svg class="icon" aria-hidden="true"><use href="#expand-icon"/></svg>放大</span></a></div>
-          <figcaption><span class="photo-dot"></span><span data-caption aria-live="polite" aria-atomic="true">全链路光路 · 808→1064→532→354.67 nm 调 Q 倍频和频整机</span><span class="image-type">软件实拍</span></figcaption>
+        <figure class="bench-figure"><div class="screen"><a class="screen-link" href="./assets/demo-raman.mp4" data-enlarge aria-label="放大查看拉曼全链路动态实算演示"><video class="work-video" src="./assets/demo-raman.mp4" poster="./assets/demo-raman.webp" width="1280" height="760" autoplay muted loop playsinline preload="metadata" data-work-video aria-label="1064 到 1176.8 nm KGW 受激拉曼激光全链路多段光路、沿程光斑半径与接收面二维光斑动态演示"></video><span class="live-badge" aria-hidden="true"><i></i>REAL SOLVER · 动态实算</span><span class="zoom-label"><svg class="icon" aria-hidden="true"><use href="#expand-icon"/></svg>放大</span></a></div>
+          <figcaption><span class="photo-dot"></span><span data-caption aria-live="polite" aria-atomic="true">拉曼全链路 · 1064→1176.8 nm KGW 主动调 Q 热腔、受激拉曼转换与二维 Stokes 接收光斑</span><span class="image-type">物理引擎实算</span></figcaption>
         </figure>
       </div>
     </div>
@@ -161,6 +161,6 @@
 </main>
 <footer><div class="container footer-inner"><a class="wordmark" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>BeamWeft</span></a><nav aria-label="页脚"><a href="#workbench">工作台</a><a href="#downloads">产品下载</a><a href="./skills/beamweft-agent-toolkit/">AI 工具箱</a><a href="#purchase">微信购买</a><a href="#top">回到顶部</a></nav></div></footer>
 <div class="copy-toast" role="status" aria-live="polite" data-copy-toast></div>
-<dialog class="lightbox" aria-label="查看原始工作台截图"><button type="button" class="dialog-close"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>关闭</button><img alt="" data-light-image><p data-light-caption></p></dialog>
+<dialog class="lightbox" aria-label="查看全屏物理仿真动态演示"><button type="button" class="dialog-close"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>关闭</button><video autoplay muted loop playsinline controls data-light-video></video><p data-light-caption></p></dialog>
 </body>
 </html>
