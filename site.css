@@ -38,8 +38,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .container,.nav-shell,.hero-in{width:min(100%,var(--bound));margin:0 auto;padding-inline:var(--gutter)}
 .top{position:sticky;top:0;z-index:20;border-bottom:1px solid #222d26;background:rgba(8,12,10,.82);backdrop-filter:blur(18px)}
 .nav-shell{height:72px;display:flex;align-items:center;gap:clamp(30px,5vw,104px)}
-.wordmark{display:inline-flex;gap:8px;align-items:center;font:bold 24px/1 var(--sans);letter-spacing:-1.65px;white-space:nowrap}
+.wordmark{display:inline-flex;gap:10px;align-items:center;font:bold 24px/1 var(--sans);letter-spacing:-1.4px;white-space:nowrap}
 .wordmark svg{width:39px;height:34px;color:var(--acid)}
+.wordmark-icon{width:34px;height:34px;border-radius:8px;border:1px solid #2b3c30;box-shadow:0 2px 12px #00000073;object-fit:cover;flex:none}
 .nav-shell nav,.footer-inner nav{display:flex;align-items:center;gap:clamp(20px,3vw,55px)}
 .nav-shell nav{margin-left:auto}
 .nav-shell nav a,.footer-inner nav a{font-size:14px;font-weight:560;letter-spacing:.025em;color:#c9cec5}
@@ -158,23 +159,48 @@ html[data-motion=off] .live-badge{opacity:.55}
 .tier-card.featured .tier-tag{color:var(--acid)}
 .tier-card h3{font-size:21px;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
 .tier-card p:last-child{font-size:14.5px;color:#b8c4b3;line-height:1.75}
-.wechat-card{position:relative;border:1px solid #4c6244;background:linear-gradient(160deg,#121c15,#090e0b 74%);padding:clamp(24px,3vw,38px)}
+.tier-list,.wechat-card{min-width:0}
+.wechat-card{position:relative;border:1px solid #4c6244;background:linear-gradient(160deg,#121c15,#090e0b 74%);padding:clamp(20px,3vw,38px);max-width:100%}
 .wechat-card h3{font-size:clamp(24px,2.2vw,32px);font-weight:730;margin:10px 0 8px;letter-spacing:-.03em}
 .wechat-lead{font-size:15px;color:#c2cebc;line-height:1.7;margin-bottom:18px}
 .wechat-lead strong{color:var(--acid);font-weight:680}
-.wechat-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;border:1px solid #445a3d;background:#050907;margin-bottom:22px}
+.wechat-box,.email-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid #354935;background:#060b08;margin-bottom:22px}
+.email-box>div{min-width:0}
+.wecom-panel{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:16px;border:1px solid #445a3d;background:#050907;margin-bottom:12px}
+.wecom-qr-btn{position:relative;display:block;padding:8px;border:1px solid #59724e;border-radius:8px;background:#ffffff;cursor:zoom-in;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.wecom-qr-btn:hover{transform:translateY(-1px);border-color:var(--acid);box-shadow:0 10px 26px -10px rgba(199,252,99,.38)}
+.wecom-qr{display:block;width:146px;height:146px;image-rendering:pixelated}
+.wecom-zoom{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:4px;background:rgba(10,16,13,.88);color:#e7f3de;font:500 10.5px/1.3 var(--mono);white-space:nowrap;opacity:0;transition:opacity .16s ease;pointer-events:none}
+.wecom-zoom .icon{width:11px;height:11px}
+.wecom-qr-btn:hover .wecom-zoom,.wecom-qr-btn:focus-visible .wecom-zoom{opacity:1}
+.wecom-meta{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wecom-badge{display:inline-flex;align-items:center;gap:7px;width:fit-content;padding:4px 9px 4px 5px;border:1px solid #2b3d2d;background:#0d1610;font:500 11.5px/1.2 var(--mono);letter-spacing:.05em;color:#cde4b8}
+.wecom-badge img{width:18px;height:18px;border-radius:4px;flex:none}
+.wecom-title{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.wecom-sub{font-size:13.5px;color:#aebca9;line-height:1.65}
 .wechat-label{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.1em;color:#8fa18a;margin-bottom:4px;text-transform:uppercase}
-.wechat-id{font:700 clamp(22px,2vw,28px)/1.1 var(--mono);letter-spacing:.05em;color:var(--acid)}
-.wechat-copy-btn{min-height:42px;padding:8px 16px;font-size:14px}
+.email-id{font:600 clamp(15px,1.25vw,18px)/1.2 var(--mono);letter-spacing:.02em;color:var(--acid);word-break:break-all}
+.email-id:hover{text-decoration:underline;text-underline-offset:4px}
+.email-copy-btn{min-height:38px;padding:7px 14px;font-size:13px}
+.qr-dialog{color:var(--text);width:min(92vw,380px);border:1px solid #4c6244;padding:44px 24px 24px;background:#0d1410;text-align:center}
+.qr-dialog::backdrop{background:#060907eb}
+.qr-dialog-body{display:flex;flex-direction:column;align-items:center;gap:12px}
+.qr-dialog-body img{width:min(280px,74vw);height:auto;padding:10px;border-radius:10px;background:#ffffff;image-rendering:pixelated;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.qr-dialog-body strong{font-size:17px;color:var(--text);letter-spacing:-.01em}
+.qr-dialog-body p{font-size:13px;color:#b2c0ae;line-height:1.65}
+.qr-dialog-body a{color:var(--acid);text-decoration:underline;text-underline-offset:3px}
+.footer-brand{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
 .step-list{list-style:none;margin:0;padding:0;display:grid;gap:13px}
-.step-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:13.5px;color:#b8c4b3;line-height:1.65}
+.step-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-size:13.5px;color:#b8c4b3;line-height:1.65}
+.step-list li>div{min-width:0;overflow-wrap:anywhere}
+.step-list li code{white-space:nowrap}
 .step-list li span{font:700 12px/1.6 var(--mono);color:var(--acid);padding-top:2px}
 .step-list li strong{color:var(--text);font-weight:650}
 .copy-toast:not(:empty){position:fixed;z-index:40;top:84px;right:24px;background:#101d13;color:var(--acid);border:1px solid #6b8d47;padding:11px 20px;font:600 13.5px/1.25 var(--mono);box-shadow:0 12px 32px #000000a0}
 footer{background:#090e0b;border-top:1px solid #30372f}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:96px}
-.footer-inner .wordmark{font-size:20px}.footer-inner .wordmark svg{width:34px}
-.brand-sub{font:400 12px/1 var(--mono);letter-spacing:.08em;color:#8ea187;margin-left:6px}
+.footer-inner .wordmark{font-size:20px}.footer-inner .wordmark svg{width:34px}.footer-inner .wordmark-icon{width:28px;height:28px;border-radius:6px}
+.brand-sub{font:500 11.5px/1 var(--mono);letter-spacing:.12em;color:#8fa588;padding-left:10px;border-left:1px solid #2b382c}
 .lightbox{color:var(--text);width:fit-content;max-width:96vw;max-height:96svh;border:1px solid var(--hair);padding:44px 12px 10px;background:#101712;overflow:auto}
 .lightbox::backdrop{background:#070a08e8}
 .lightbox img,.lightbox video{max-width:min(90vw,calc(96vw - 26px),1440px);max-height:76svh;object-fit:contain;margin:0 auto;display:block;background:#070b0a}
@@ -205,8 +231,9 @@ footer{background:#090e0b;border-top:1px solid #30372f}
 @media(max-width:720px){
   :root{--gutter:clamp(19px,5.2vw,32px)}
   .nav-shell{height:58px;gap:12px}
-  .nav-shell .wordmark{font-size:20px;letter-spacing:-1px;gap:4px}
+  .nav-shell .wordmark{font-size:20px;letter-spacing:-1px;gap:6px}
   .nav-shell .wordmark svg{width:30px;height:27px}
+  .nav-shell .wordmark-icon{width:28px;height:28px;border-radius:6px}
   .nav-shell nav{gap:clamp(12px,2.6vw,21px)}.nav-shell nav a{font-size:13px;letter-spacing:0}
   .motion-control{border:0;padding:0 6px}
   .motion-control span{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
@@ -243,10 +270,14 @@ footer{background:#090e0b;border-top:1px solid #30372f}
   .telemetry-grid{grid-template-columns:repeat(2,1fr)}
   .telem-cell{padding:18px 14px;border-bottom:1px solid #1e2822}
   .telem-cell:nth-child(2n){border-right:0}
-  .purchase-grid{grid-template-columns:1fr}
+  .purchase-grid{grid-template-columns:minmax(0,1fr)}
+  .wecom-panel{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .wecom-meta{align-items:center}
+  .email-box{flex-direction:column;align-items:flex-start}
+  .step-list li code{white-space:normal}
   .copy-toast:not(:empty){left:16px;right:16px;top:auto;bottom:16px;text-align:center}
   .footer-inner{align-items:start;flex-flow:column;padding-block:26px}
-  .footer-inner nav{gap:20px}
+  .footer-inner nav{gap:16px;flex-wrap:wrap}
 }
 @media(max-width:380px){
   .nav-shell{gap:6px}.nav-shell nav{gap:10px}.nav-shell nav a{font-size:12px}

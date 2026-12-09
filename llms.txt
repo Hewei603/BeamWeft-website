@@ -1,6 +1,6 @@
-# BeamWeft
+# BeamWeft (by Tundrak)
 
-> BeamWeft is a deterministic laser and optical system simulation workbench (Windows x64 desktop app + 13-tool MCP/CLI Agent Toolkit) powered by 64 double-precision physics solvers compiled as native modules. It unifies thermal-lensing resonators, active/passive Q-switching, MOPA pulse amplification, SHG/THG/SFG/DFG/OPO/stimulated Raman conversion with 2D spatial walkoff & diffraction, ultrafast grating CPA, thin-film TMM coatings, and 2D Fresnel diffraction into editable `.beamweft` projects that work 100% offline.
+> BeamWeft (developed by Tundrak) is a deterministic laser and optical system simulation workbench (Windows x64 desktop app + 13-tool MCP/CLI Agent Toolkit) powered by 64 double-precision physics solvers compiled as native modules. It unifies thermal-lensing resonators, active/passive Q-switching, MOPA pulse amplification, SHG/THG/SFG/DFG/OPO/stimulated Raman conversion with 2D spatial walkoff & diffraction, ultrafast grating CPA, thin-film TMM coatings, and 2D Fresnel diffraction into editable `.beamweft` projects that work 100% offline.
 
 ## Core Pages
 - [BeamWeft Official Homepage](https://beamweft.com/): Product overview, interactive cavity demo, real-solver simulation videos, Windows desktop download, and offline licensing.
@@ -19,6 +19,7 @@
 - Measured HeNe caustic holdout benchmark (12 training / 4 holdout stations): RMS radius error `7.12 µm` (T) / `8.51 µm` (S).
 - Offline security: Ed25519 device-bound `.beamlicense` certificates (`BW1-...`), zero cloud telemetry, suitable for air-gapped laboratories.
 
-## Official Downloads & Releases
+## Official Downloads, Releases & Contact
 - [Latest Release & SHA256SUMS](https://github.com/Hewei603/BeamWeft-website/releases/tag/v1.9.1)
 - [Toolkit Machine-Readable Manifest](https://beamweft.com/skills/beamweft-agent-toolkit/manifest.json)
+- Official Support & Licensing Email: `contact@beamweft.com` (WeCom QR & trial requests at https://beamweft.com/#purchase)

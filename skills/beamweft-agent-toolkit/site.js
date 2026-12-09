@@ -13,8 +13,8 @@ const english = {
   copyPrompt: 'Copy sample request', licenseTitle: 'Purchase, trial & license', edition: 'BeamWeft Agent Toolkit',
   includes: '64 deterministic laser & optical solvers, 13 MCP/CLI tools, built-in dark/light SVG/PNG visualizer, zero-prescription Skill and .beamweft project export.',
   system: 'Platform', runtime: 'Execution', local: '100% local & offline', solversLabel: 'Engine', solversVal: '64 solvers · 13 tools · Full-chain', price: 'Price',
-  wechatCaption: 'Direct purchase or short-term trial via WeChat', copyWechat: 'Copy WeChat ID',
-  wechatTip: 'Add note "BeamWeft" with your BW1-... device code to receive an offline .beamlicense. Bundle unlocks both Desktop & Toolkit.',
+  wechatCaption: 'Scan WeCom QR or email for purchase & free trial', wecomOrg: 'Tundrak · BeamWeft', wecomScan: 'Scan with WeChat / WeCom', copyEmail: 'Copy official email',
+  wechatTip: 'Scan WeCom QR or email contact@beamweft.com with your BW1-... device code for a free trial or offline .beamlicense. Bundle unlocks both Desktop & Toolkit.',
   download: 'Download installer (.pyz)', checkout: 'Purchase toolkit', share: 'Copy product page link',
   demoBody: 'Solved end-to-end by beamweft_chain: Stage 01 1064 nm active Q-switched hot cavity (16 W avg) → Stage 02 extracavity mode-matching & 18 mm KGW 901 cm⁻¹ stimulated Raman conversion (with phonon heat) → Stage 03 1176.82 nm Stokes collimation & 2D receiver irradiance map.',
   scope: 'Generated at 200 DPI by built-in visualizer.py · Zero manual stitching · Editable .beamweft exported', viewFull: 'Open full-res ↗', model: 'Download Raman chain JSON', plot: 'Download full-chain SVG', baseJson: 'Single-stage baseline',
@@ -156,14 +156,14 @@ function showAccess() {
   const download = safeLink(release.download_url);
   byId('access').hidden = false;
   byId('price-row').hidden = release.delivery === 'installer' || !release.price_label;
-  byId('price').textContent = release.price_label || say('微信咨询报价 / 支持申请试用', 'Contact on WeChat / Free trial');
+  byId('price').textContent = release.price_label || say('企业微信扫码 / 邮件咨询报价', 'Scan WeCom QR or email for pricing');
   setLink('checkout', checkout);
   setLink('download', download);
   byId('wechat-direct').hidden = Boolean(checkout);
   byId('share').hidden = !shareableProductUrl();
   const purchase = checkout
     ? say('在购买页查看价格和授权条款。', 'See the purchase page for pricing and terms. ')
-    : say('支持微信一对一购买与免费试用体验。', 'Direct purchase & short-term trial available via WeChat. ');
+    : say('支持企业微信扫码或官方邮箱联系采购与免费试用。', 'Direct purchase & short-term trial available via WeCom QR or email. ');
   const install = download || checkout
     ? say('安装后运行 --license-status 查看设备码，导入 .beamlicense 文件即可离线计算。',
       'Run --license-status after setup to get your device code, then import your .beamlicense offline.')
@@ -235,7 +235,7 @@ byId('agent-copy').onclick = () => {
   copy(start + location + finish + '\n\n' + selected.command);
 };
 byId('share').onclick = () => copy(shareableProductUrl());
-byId('wechat-copy').onclick = () => copy('13716482732');
+byId('email-copy').onclick = () => copy('contact@beamweft.com');
 byId('language').onclick = () => {
   language = language === 'zh' ? 'en' : 'zh';
   updateUrl('lang', language);

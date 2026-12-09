@@ -15,7 +15,8 @@
   <meta name="twitter:description" content="64 项确定性激光物理求解器 + 13 项 MCP/CLI 工具，覆盖热腔、调 Q、三倍频/拉曼、超快 CPA、薄膜镀膜与 2D 衍射，支持离线运行与出版级出图。">
   <title>BeamWeft · 激光谐振腔与全链路光学仿真工作台 &amp; AI MCP 工具箱</title>
   <link rel="icon" href="./favicon.ico" sizes="any">
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script type="application/ld+json">
   {
@@ -23,14 +24,27 @@
     "@graph": [
       {
         "@type": "Organization",
-        "name": "BeamWeft",
+        "name": "Tundrak",
+        "alternateName": "BeamWeft",
         "url": "https://beamweft.com/",
-        "logo": "https://beamweft.com/assets/mark.svg"
+        "logo": "https://beamweft.com/assets/brand-logo.png",
+        "email": "mailto:contact@beamweft.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales and technical support",
+          "email": "contact@beamweft.com",
+          "availableLanguage": ["zh-CN", "en"]
+        }
       },
       {
         "@type": "SoftwareApplication",
         "name": "BeamWeft",
         "alternateName": ["BeamWeft Workbench", "BeamWeft Agent Toolkit"],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tundrak",
+          "url": "https://beamweft.com/"
+        },
         "applicationCategory": "ScientificApplication",
         "applicationSubCategory": "Laser and Optical Simulation Software",
         "operatingSystem": "Windows 10, Windows 11 (x64)",
@@ -116,7 +130,7 @@
 </svg>
 <header class="top" id="top">
   <div class="nav-shell">
-    <a class="wordmark" href="#top" aria-label="BeamWeft 回首页"><svg aria-hidden="true"><use href="#mark"/></svg><span>BeamWeft</span></a>
+    <a class="wordmark" href="#top" aria-label="BeamWeft 回首页"><img class="wordmark-icon" src="./assets/icon-192.png" alt="" width="34" height="34"><span>BeamWeft</span></a>
     <nav aria-label="主导航"><a href="#workbench">工作台</a><a href="#downloads">产品下载</a><a href="#purchase">购买与试用</a></nav>
     <button class="motion-control" type="button" data-motion hidden aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg><span>暂停动效</span></button>
   </div>
@@ -139,7 +153,7 @@
         <div class="hero-actions">
           <a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 桌面版</a>
           <a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>获取 AI 工具箱</a>
-          <a class="btn ghost" href="#purchase">微信购买 / 申请试用</a>
+          <a class="btn ghost" href="#purchase">扫码试用 / 获取授权</a>
         </div>
       </div>
       <button type="button" class="scan-toggle" data-scan-toggle aria-pressed="false" hidden>扫描镜组</button>
@@ -184,7 +198,7 @@
       <div class="section-intro"><h2 id="downloads-title">桌面工作台与<span>AI 工具箱。</span></h2><p>同一套 64 项确定性激光物理引擎（42 个原生编译内核模块），提供独立桌面客户端与 MCP Agent 工具箱两种形态，<code>.beamweft</code> 工程文件双向互通。</p></div>
       <div class="product-list">
         <article class="product"><div class="product-text"><p class="product-meta" lang="en">DESKTOP <span>/</span> WINDOWS x64</p><h3>BeamWeft 桌面工作台</h3><p>原生 Windows 桌面客户端（双击 <code>.exe</code> 安装启动，无需命令行）。包含曜石暗/陶瓷亮双主题全链路光学画布、64 项物理求解器、统一出版级白底/暗底导出中心、元件库与文献复核，以及随时接力的内置 Agent。</p></div>
-          <div class="product-foot"><a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 版</a><a class="text-link" href="#purchase">微信购买 / 申请试用</a><p>Windows x64 安装程序 · 内含计算运行时<br>导入设备许可证后可离线计算<br><a class="text-link" href="https://beamweft.com/#purchase">购买桌面授权</a></p></div></article>
+          <div class="product-foot"><a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 版</a><a class="text-link" href="#purchase">扫码试用 / 获取授权</a><p>Windows x64 安装程序 · 内含计算运行时<br>导入设备许可证后可离线计算<br><a class="text-link" href="https://beamweft.com/#purchase">购买桌面授权</a></p></div></article>
         <article class="product"><div class="product-text"><p class="product-meta" lang="en">AGENT TOOLKIT 0.3 <span>/</span> MCP + SKILL</p><h3>BeamWeft <em>AI 工具箱</em></h3><p>把 64 项物理求解器、13 项 MCP/CLI 工具与出版级暗/白双底光学出图一键装进 Antigravity、Codex、Claude Code、WorkBuddy、TRAE 或 DeepSeek Harness——把任务资料丢进文件夹，聊天框即唯一入口。</p></div>
           <div class="product-foot"><a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>查看与获取 AI 工具箱</a><a class="text-link" href="./skills/beamweft-agent-toolkit/">支持宿主、命令与示例图</a></div></article>
       </div>
@@ -212,18 +226,29 @@
             <p>支持 5 席及以上的实验室集中授权与专属技术答疑，按台签发离线设备证书，满足高校课题组与企业研发部门的长期稳定使用与续期管理。</p>
           </article>
         </div>
-        <aside class="wechat-card" aria-label="微信联系购买与申请试用">
-          <p class="product-meta" lang="en">DIRECT CONTACT <span>/</span> WECHAT</p>
-          <h3>添加微信购买或免费试用</h3>
+        <aside class="wechat-card" aria-label="企业微信与官方邮箱联系购买与申请试用">
+          <p class="product-meta" lang="en">OFFICIAL CONTACT <span>/</span> WECOM &amp; EMAIL</p>
+          <h3>企业微信扫码试用或采购</h3>
           <p class="wechat-lead">支持先领 <strong>短期免费体验证</strong>，在你自己的光学任务上跑通满意再下单。</p>
-          <div class="wechat-box">
-            <div><span class="wechat-label">作者微信号（同手机号）</span><strong class="wechat-id" id="wechat-id">13716482732</strong></div>
-            <button type="button" class="btn primary wechat-copy-btn" data-copy-wechat="13716482732"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>复制微信号</button>
+          <div class="wecom-panel">
+            <button type="button" class="wecom-qr-btn" data-enlarge-qr aria-label="点击放大查看 Tundrak · BeamWeft 企业微信联系二维码">
+              <img class="wecom-qr" src="./assets/wecom-qr.png" alt="Tundrak BeamWeft 企业微信联系二维码" width="152" height="152" loading="lazy">
+              <span class="wecom-zoom"><svg class="icon" aria-hidden="true"><use href="#expand-icon"/></svg>点击放大</span>
+            </button>
+            <div class="wecom-meta">
+              <span class="wecom-badge"><img src="./assets/icon-192.png" alt="" width="20" height="20"><span>Tundrak · BeamWeft 官方顾问</span></span>
+              <strong class="wecom-title">微信 / 企业微信扫一扫</strong>
+              <p class="wecom-sub">领取短期免费体验证、咨询课题组 / 企业多席位采购方案，或获取 1v1 光路建模支持。</p>
+            </div>
+          </div>
+          <div class="email-box">
+            <div><span class="wechat-label">官方商务与技术支持邮箱</span><a class="email-id" href="mailto:contact@beamweft.com">contact@beamweft.com</a></div>
+            <button type="button" class="btn secondary email-copy-btn" data-copy-email="contact@beamweft.com"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>复制邮箱</button>
           </div>
           <ol class="step-list">
             <li><span>01</span><div><strong>下载并安装软件</strong>：先在本页下载桌面版或 AI 工具箱（未激活即可打开查看本机设备码）。</div></li>
             <li><span>02</span><div><strong>复制本机设备码</strong>：桌面端在「设置 → 桌面版授权」复制，工具箱运行 <code>--license-status</code> 查看 <code>BW1-...</code> 码。</div></li>
-            <li><span>03</span><div><strong>加微信备注「BeamWeft」</strong>：发送你的方向与 <code>BW1-...</code> 设备码，获取最新报价、申请试用或完成付款。</div></li>
+            <li><span>03</span><div><strong>扫码添加企业微信或发邮件</strong>：发送你的方向与 <code>BW1-...</code> 设备码（或致信 <code>contact@beamweft.com</code>），获取最新报价、申请试用或办理正式授权。</div></li>
             <li><span>04</span><div><strong>导入 <code>.beamlicense</code> 即用</strong>：收到签名证书后一键导入，此后可完全离线计算；软件不控制真实激光硬件，在线大模型 API 费用由所用服务商结算。</div></li>
           </ol>
         </aside>
@@ -231,8 +256,9 @@
     </div>
   </section>
 </main>
-<footer><div class="container footer-inner"><a class="wordmark" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>BeamWeft</span></a><nav aria-label="页脚"><a href="#workbench">工作台</a><a href="#downloads">产品下载</a><a href="./skills/beamweft-agent-toolkit/">AI 工具箱</a><a href="#purchase">微信购买</a><a href="#top">回到顶部</a></nav></div></footer>
+<footer><div class="container footer-inner"><div class="footer-brand"><a class="wordmark" href="#top"><img class="wordmark-icon" src="./assets/icon-192.png" alt="" width="30" height="30"><span>BeamWeft</span></a><span class="brand-sub" lang="en">BY TUNDRAK</span></div><nav aria-label="页脚"><a href="#workbench">工作台</a><a href="#downloads">产品下载</a><a href="./skills/beamweft-agent-toolkit/">AI 工具箱</a><a href="#purchase">试用与授权</a><a href="mailto:contact@beamweft.com" lang="en">contact@beamweft.com</a><a href="#top">回到顶部</a></nav></div></footer>
 <div class="copy-toast" role="status" aria-live="polite" data-copy-toast></div>
 <dialog class="lightbox" aria-label="查看全屏物理仿真动态演示"><button type="button" class="dialog-close"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>关闭</button><video autoplay muted loop playsinline controls data-light-video></video><p data-light-caption></p></dialog>
+<dialog class="qr-dialog" aria-label="Tundrak BeamWeft 企业微信联系二维码"><button type="button" class="dialog-close"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>关闭</button><div class="qr-dialog-body"><img src="./assets/wecom-qr.png" alt="Tundrak BeamWeft 企业微信联系二维码" width="280" height="280"><strong>Tundrak · BeamWeft 官方企业微信</strong><p>微信 / 企业微信扫一扫，备注方向与 <code>BW1-...</code> 设备码即可领取免费体验证或办理授权；也可发送邮件至 <a href="mailto:contact@beamweft.com">contact@beamweft.com</a>。</p></div></dialog>
 </body>
 </html>

@@ -1,5 +1,5 @@
 {
-  "name": "BeamWeft · 激光光学仿真工作台",
+  "name": "BeamWeft · 激光光学仿真工作台 (by Tundrak)",
   "short_name": "BeamWeft",
   "description": "64 项确定性激光物理求解器、多段全链路光学画布与 13 项 MCP/CLI AI 工具箱",
   "start_url": "/",
@@ -8,9 +8,14 @@
   "theme_color": "#0c100d",
   "icons": [
     {
-      "src": "./assets/mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/brand-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
     },
     {
       "src": "./favicon.ico",

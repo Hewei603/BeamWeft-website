@@ -125,15 +125,29 @@ function showToast(msg) {
   toast.textContent = msg;
   toastTimer = setTimeout(() => { toast.textContent = ''; }, 2600);
 }
-for (const btn of document.querySelectorAll('[data-copy-wechat]')) {
+for (const btn of document.querySelectorAll('[data-copy-email]')) {
   btn.addEventListener('click', async () => {
-    const id = btn.dataset.copyWechat || '13716482732';
+    const email = btn.dataset.copyEmail || 'contact@beamweft.com';
     try {
-      await navigator.clipboard.writeText(id);
-      showToast('已复制微信号：' + id + '，添加时请备注 BeamWeft');
+      await navigator.clipboard.writeText(email);
+      showToast('已复制官方邮箱：' + email);
     } catch {
-      window.prompt('请复制作者微信号（添加时备注 BeamWeft）：', id);
+      window.prompt('请复制 BeamWeft 官方邮箱：', email);
     }
+  });
+}
+const qrDialog = document.querySelector('.qr-dialog');
+const qrTrigger = document.querySelector('[data-enlarge-qr]');
+if (qrDialog && qrTrigger) {
+  qrTrigger.addEventListener('click', () => {
+    if (typeof qrDialog.showModal === 'function') qrDialog.showModal();
+    else qrDialog.setAttribute('open', '');
+  });
+  qrDialog.querySelector('button')?.addEventListener('click', () => qrDialog.close());
+  qrDialog.addEventListener('click', event => {
+    if (event.target !== qrDialog) return;
+    const bounds = qrDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) qrDialog.close();
   });
 }
 

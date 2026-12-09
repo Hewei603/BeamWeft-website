@@ -1,8 +1,10 @@
 # BeamWeft — Complete Technical & Physics Reference (v1.9.1 / Toolkit 0.3.0)
 
+> Publisher: Tundrak
 > Canonical Site: https://beamweft.com/
 > Agent Toolkit Page: https://beamweft.com/skills/beamweft-agent-toolkit/
 > Official Release Channel: https://github.com/Hewei603/BeamWeft-website/releases/tag/v1.9.1
+> Official Contact: contact@beamweft.com (WeCom QR & trial requests at https://beamweft.com/#purchase)
 > Platform: Windows 10 / 11 x64 (100% local offline execution, Ed25519 device-bound licensing)
 
 ## 1. What BeamWeft Solves
