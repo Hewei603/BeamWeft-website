@@ -1,0 +1,24 @@
+# BeamWeft
+
+> BeamWeft is a deterministic laser and optical system simulation workbench (Windows x64 desktop app + 13-tool MCP/CLI Agent Toolkit) powered by 64 double-precision physics solvers compiled as native modules. It unifies thermal-lensing resonators, active/passive Q-switching, MOPA pulse amplification, SHG/THG/SFG/DFG/OPO/stimulated Raman conversion with 2D spatial walkoff & diffraction, ultrafast grating CPA, thin-film TMM coatings, and 2D Fresnel diffraction into editable `.beamweft` projects that work 100% offline.
+
+## Core Pages
+- [BeamWeft Official Homepage](https://beamweft.com/): Product overview, interactive cavity demo, real-solver simulation videos, Windows desktop download, and offline licensing.
+- [BeamWeft Agent Toolkit (MCP + CLI + Skill)](https://beamweft.com/skills/beamweft-agent-toolkit/): One-line Windows setup for Antigravity, Codex, Claude Code, WorkBuddy, TRAE, DeepSeek Harness, and generic stdio MCP hosts, plus the 1064→1176.8 nm KGW Raman full-chain example.
+- [Complete Technical Reference (llms-full.txt)](https://beamweft.com/llms-full.txt): Full catalog of all 64 deterministic physics solvers, all 13 MCP/CLI tools, independent verification benchmarks, physical boundaries, and software comparison.
+
+## Two Interoperable Editions (Shared `.beamweft` Project Format)
+1. **BeamWeft Desktop Workbench (Windows x64, v1.9.1)**: Native WebView2 desktop client with Obsidian Dark & Ceramic Light dual themes, single-segment and multi-stage full-chain (`SystemChain`) optical canvases, 1D/2D live draft stability scans, 64-solver instrument catalog, built-in AI copilot, and publication-grade Paper Light / Slide Dark SVG, 2× PNG, BOM CSV, and HTML/PDF report export.
+2. **BeamWeft Agent Toolkit (v0.3.0, MCP + CLI + Skill)**: Packages the same 42 compiled Cython native physics modules, 64 solvers, 13 symmetric MCP/CLI tools (`beamweft_chain`, `beamweft_study`, `beamweft_scan`, `beamweft_run`, `beamweft_render`, `beamweft_inspect_package`, etc.), and automatic dark/light publication plotting into any MCP-compatible AI agent.
+
+## Independent Verification Highlights
+- Paraxial ABCD & standing-wave/ring resonator accuracy vs reZonator2: normalized deviation `<= 8×10⁻¹⁶`.
+- DFG/OPA Manley–Rowe photon-flux conservation residual: `5.06×10⁻¹⁶`.
+- Passive Q-switching single-cycle energy balance residual: `1.44×10⁻⁹`.
+- First-order optical soliton propagation over one dispersion length: max normalized profile error `7.27×10⁻⁷`.
+- Measured HeNe caustic holdout benchmark (12 training / 4 holdout stations): RMS radius error `7.12 µm` (T) / `8.51 µm` (S).
+- Offline security: Ed25519 device-bound `.beamlicense` certificates (`BW1-...`), zero cloud telemetry, suitable for air-gapped laboratories.
+
+## Official Downloads & Releases
+- [Latest Release & SHA256SUMS](https://github.com/Hewei603/BeamWeft-website/releases/tag/v1.9.1)
+- [Toolkit Machine-Readable Manifest](https://beamweft.com/skills/beamweft-agent-toolkit/manifest.json)

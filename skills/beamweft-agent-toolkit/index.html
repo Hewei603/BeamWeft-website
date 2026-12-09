@@ -4,12 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050807">
-  <meta name="description" content="BeamWeft Agent Toolkit 0.3：将 51 项确定性激光物理求解器、受激拉曼/热腔/调Q/镀膜/衍射多段全链路与出版级光学可视化接入 Antigravity、Codex、Claude Code 等任意 AI Agent。">
-  <meta property="og:title" content="BeamWeft Agent Toolkit 0.3 · 激光光学仿真 AI 工具箱">
-  <meta property="og:description" content="51 项确定性激光物理求解器 + 11 项 MCP/CLI 工具 + 全链路非线性三维/二维出图，一键接入你的 AI Agent。">
+  <meta name="description" content="BeamWeft Agent Toolkit 0.3：将 64 项确定性激光物理求解器、13 项 MCP/CLI 工具、热腔/调Q/三倍频/拉曼/超快 CPA/镀膜/衍射多段全链路与出版级光学可视化一键接入 Antigravity、Codex、Claude Code 等任意 AI Agent。">
+  <meta property="og:site_name" content="BeamWeft">
+  <meta property="og:title" content="BeamWeft Agent Toolkit 0.3 · 64 求解器与 13 项 MCP 激光光学仿真 AI 工具箱">
+  <meta property="og:description" content="64 项确定性激光物理求解器 + 13 项 MCP/CLI 工具 + 全链路非线性三维/二维出图，纯本地离线一键接入你的 AI Agent。">
   <meta property="og:type" content="website">
-  <title>BeamWeft Agent Toolkit · 激光光学仿真 AI 工具箱</title>
-  <link rel="icon" href="data:,">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BeamWeft Agent Toolkit 0.3 · 激光光学仿真 MCP/CLI AI 工具箱">
+  <meta name="twitter:description" content="64 项确定性激光物理求解器 + 13 项 MCP/CLI 工具，适配 Claude Code、Codex、Antigravity、WorkBuddy、TRAE 与 DeepSeek Harness。">
+  <title>BeamWeft Agent Toolkit · 激光光学仿真 MCP / AI 工具箱</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'%3E%3Crect width='50' height='40' rx='8' fill='%230c100d'/%3E%3Cg fill='none' stroke='%235eead4' stroke-width='3.4' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M5 29 16 10h10l-7 12h8l7-12h10L33 29H22l5-8'/%3E%3Cpath d='M10 29h7'/%3E%3C/g%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BeamWeft Agent Toolkit",
+    "applicationCategory": "DeveloperApplication",
+    "applicationSubCategory": "MCP Server for Laser and Optical Simulation",
+    "operatingSystem": "Windows 10, Windows 11 (x64)",
+    "softwareVersion": "0.3.0",
+    "url": "https://beamweft.com/skills/beamweft-agent-toolkit/",
+    "downloadUrl": "https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Agent.pyz",
+    "description": "Local offline MCP server and CLI exposing 64 deterministic laser and optical physics solvers, 13 symmetric tools, full-chain SystemChain simulation, and publication-grade dark/light plotting for AI coding agents."
+  }
+  </script>
   <link rel="stylesheet" href="./site.css">
   <script defer src="./site.js"></script>
   <meta property="og:image" content="https://beamweft.com/skills/beamweft-agent-toolkit/assets/optics.webp">
@@ -33,7 +51,7 @@
       <div class="wrap hero-body">
         <p class="product-name" lang="en"><span class="pulse-dot" aria-hidden="true"></span>BEAMWEFT // AGENT TOOLKIT 0.3</p>
         <h1 id="title" data-t="title">给你的 AI Agent 装上确定性激光物理引擎</h1>
-        <p class="lead" data-t="lead">把任务书、器件 PDF、库存表和相机光斑图丢进文件夹——宿主 Agent 自主编排 51 项确定性物理求解器，从热腔振荡、调 Q 放大、受激拉曼、薄膜镀膜到 2D 菲涅耳衍射一次算通，直接交付出版级光路总图、二维光斑热图与可编辑 .beamweft 工程。</p>
+        <p class="lead" data-t="lead">把任务书、器件 PDF、库存表和相机光斑图丢进文件夹——宿主 Agent 自主编排 64 项确定性物理求解器，从热腔振荡、主被动调 Q、三倍频/拉曼/OPO、飞秒 CPA、薄膜镀膜到 2D 菲涅耳衍射一次算通，直接交付暗/白双底出版级光路总图、二维光斑热图与可编辑 .beamweft 工程。</p>
         <div class="actions">
           <a class="button primary" href="#setup"><span data-t="choose">一键接入我的 Agent</span><span aria-hidden="true">↓</span></a>
           <a class="button ghost" href="#example"><span data-t="seeOutput">查看 1064→1176.8 nm 拉曼全链路实算</span><span aria-hidden="true">↗</span></a>
@@ -41,8 +59,8 @@
       </div>
       <div class="telemetry-strip">
         <div class="wrap telemetry-grid">
-          <div class="telem-item"><strong lang="en">51</strong><span data-t="statSolvers">确定性物理求解器</span></div>
-          <div class="telem-item"><strong lang="en">11</strong><span data-t="statTools">MCP / CLI 对称工具</span></div>
+          <div class="telem-item"><strong lang="en">64</strong><span data-t="statSolvers">确定性物理求解器</span></div>
+          <div class="telem-item"><strong lang="en">13</strong><span data-t="statTools">MCP / CLI 对称工具</span></div>
           <div class="telem-item"><strong lang="en">≤ 8×10⁻¹⁶</strong><span data-t="statPrecision">双精度解析基准精度</span></div>
           <div class="telem-item"><strong lang="en">100%</strong><span data-t="statOffline">本地离线算力与验签</span></div>
         </div>
@@ -121,10 +139,10 @@
           <section class="license-card">
             <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
             <h3 data-t="edition">BeamWeft AI 工具箱</h3>
-            <p class="license-lead" data-t="includes">51 项确定性激光与光学求解器、11 项 MCP/CLI 工具、内置出版级 SVG/PNG 可视化、零束缚 Skill 与 .beamweft 双向互通。</p>
+            <p class="license-lead" data-t="includes">64 项确定性激光与光学求解器、13 项 MCP/CLI 工具、内置暗/白双底出版级 SVG/PNG 可视化、零束缚 Skill 与 .beamweft 双向互通。</p>
             <div class="fact"><span data-t="system">运行平台</span><strong>Windows 10 / 11 x64</strong></div>
             <div class="fact"><span data-t="runtime">求解方式</span><strong data-t="local">纯本地离线 · 零数据上传</strong></div>
-            <div class="fact"><span data-t="solversLabel">内置能力</span><strong data-t="solversVal">51 求解器 · 全链路 · 可视化</strong></div>
+            <div class="fact"><span data-t="solversLabel">内置能力</span><strong data-t="solversVal">64 求解器 · 13 工具 · 全链路</strong></div>
             <div class="fact" id="price-row" hidden><span data-t="price">售价</span><strong id="price"></strong></div>
             <div id="access" hidden>
               <p id="access-note" aria-live="polite"></p>

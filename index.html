@@ -5,12 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c100d">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeamWeft">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="BeamWeft · 激光光学仿真工作台与 AI 工具箱">
-  <meta property="og:description" content="51 项确定性激光物理求解器、多段全链路光路画布与出版级光学可视化。支持 Windows 原生桌面版及 Agent Toolkit。">
-  <meta name="description" content="BeamWeft 激光光学仿真工作台与 Agent Toolkit。搭建多段全链路光路，直连 51 项确定性激光物理求解器，下载 Windows 桌面客户端或接入 AI 工具箱。">
-  <title>BeamWeft · 激光光学仿真工作台</title>
+  <meta property="og:title" content="BeamWeft · 激光谐振腔与全链路光学仿真工作台 &amp; AI MCP 工具箱">
+  <meta property="og:description" content="64 项确定性激光物理求解器、曜石暗/陶瓷亮双主题全链路光路画布、13 项 MCP/CLI 工具与出版级白底/暗底出图。支持 Windows 原生桌面版与离线授权。">
+  <meta name="description" content="BeamWeft 确定性激光与光学仿真工作台：内置 64 项双精度物理求解器，覆盖热透镜谐振腔、主被动调 Q、三倍频/拉曼/OPO、超快 CPA 与 TMM 镀膜；提供 Windows 亮/暗双主题桌面客户端与 13 项 MCP/CLI AI 工具箱，纯本地离线运行。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BeamWeft · 激光谐振腔与全链路光学仿真工作台 &amp; AI MCP 工具箱">
+  <meta name="twitter:description" content="64 项确定性激光物理求解器 + 13 项 MCP/CLI 工具，覆盖热腔、调 Q、三倍频/拉曼、超快 CPA、薄膜镀膜与 2D 衍射，支持离线运行与出版级出图。">
+  <title>BeamWeft · 激光谐振腔与全链路光学仿真工作台 &amp; AI MCP 工具箱</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "BeamWeft",
+        "url": "https://beamweft.com/",
+        "logo": "https://beamweft.com/assets/mark.svg"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "BeamWeft",
+        "alternateName": ["BeamWeft Workbench", "BeamWeft Agent Toolkit"],
+        "applicationCategory": "ScientificApplication",
+        "applicationSubCategory": "Laser and Optical Simulation Software",
+        "operatingSystem": "Windows 10, Windows 11 (x64)",
+        "softwareVersion": "1.9.1",
+        "url": "https://beamweft.com/",
+        "downloadUrl": "https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe",
+        "description": "确定性激光与光学系统全链路仿真工作台：内置 64 项双精度物理求解器（热透镜谐振腔、主被动调 Q、MOPA 脉冲放大、SHG/THG/SFG/DFG/OPO/受激拉曼、飞秒光栅 CPA、TMM 薄膜镀膜与 2D 菲涅耳衍射），提供 Windows 亮/暗双主题桌面端与 13 项 MCP/CLI AI 工具箱，支持纯本地离线运行。",
+        "featureList": [
+          "64 项确定性双精度激光与光学物理求解器（42 个原生 Cython 模块）",
+          "多段全链路 SystemChain 光学画布与可编辑 .beamweft 工程双向互通",
+          "热透镜光热闭环固定点与 2D 稳定区实时扫参",
+          "主被动调 Q 动力学与 Frantz-Nodvik 脉冲放大",
+          "SHG/THG/SFG/DFG/OPO/受激拉曼全链路非线性转换（含二维空间走离与衍射）",
+          "飞秒光栅 CPA、GNLSE 超短脉冲与 TMM 多层介质膜群延迟色散",
+          "曜石暗 / 陶瓷亮双主题界面与论文白底 SVG / 2x PNG / BOM / HTML 导出中心",
+          "13 项对称 MCP/CLI 工具（适配 Antigravity、Codex、Claude Code、WorkBuddy、TRAE、DeepSeek Harness）",
+          "Ed25519 离线设备证书授权，科研内网断网可用"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "BeamWeft 与 reZonator、LASCAD、Zemax 有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "reZonator 侧重轻量化冷腔 ABCD 矩阵计算；Zemax 擅长成像镜头与非序列追迹，不适合谐振腔闭合振荡与非线性调 Q 级联；LASCAD 专注 3D 有限元热效应但价格昂贵且缺乏现代 AI Agent 接口。BeamWeft 在冷腔 ABCD 上与 reZonator2 对拍精度达 8e-16，同时将热腔、主被动调 Q、MOPA 放大、三倍频/拉曼/OPO、超快 CPA、薄膜镀膜与 2D 衍射统一在 64 项确定性求解器与可编辑 .beamweft 工程中，并提供 13 项原生 MCP/CLI 工具。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "BeamWeft 的物理计算精度经过哪些独立基准验证？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "近轴 ABCD 谐振腔与 reZonator2 基准对拍相对误差 <= 8e-16；DFG/OPA 满足 Manley-Rowe 光子通量守恒残差 5.06e-16；被动调 Q 单周期能量残差 1.44e-9；一阶孤子传播一个色散长度最大脉形误差 7.27e-7；12 站位公开 HeNe 光束留出验证均方根误差为 7.12/8.51 um。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "BeamWeft 是否支持科研内网断网离线使用？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。BeamWeft 内置本地原生编译物理引擎，采用 Ed25519 离线设备证书（.beamlicense）验签，导入许可证后所有 64 项物理计算与出图均 100% 本地离线完成，不上传光路模型与实验数据。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="./assets/barlowcondensed-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./scan.css">
@@ -29,6 +100,7 @@
 <link rel="canonical" href="https://beamweft.com/">
   <meta property="og:url" content="https://beamweft.com/">
   <meta property="og:image" content="https://beamweft.com/assets/hero/laser-still.webp">
+  <meta name="twitter:image" content="https://beamweft.com/assets/hero/laser-still.webp">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -60,10 +132,10 @@
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-in">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse-mark" aria-hidden="true"></span>51 项确定性激光物理求解器 · 全链路仿真</p>
-        <h1 id="hero-title" aria-label="BeamWeft"><span aria-hidden="true">BEAM</span><i aria-hidden="true">WEFT</i></h1>
+        <p class="eyebrow"><span class="pulse-mark" aria-hidden="true"></span>64 项确定性激光物理求解器 · 13 项 MCP 工具 · 全链路仿真</p>
+        <h1 id="hero-title" aria-label="BeamWeft — 确定性激光谐振腔与全链路光学仿真工作台及 AI MCP 物理引擎"><span aria-hidden="true">BEAM</span><i aria-hidden="true">WEFT</i></h1>
         <p class="hero-lede">从一束光，到一套光学系统。</p>
-        <p class="hero-desc">在独立桌面工作台搭建多段全链路光路，或直接接入你常用的 AI Agent，在聊天框里完成谐振腔、热透镜、调 Q 放大、受激拉曼、薄膜镀膜与二维衍射仿真，并自动交付出版级出图。</p>
+        <p class="hero-desc">在独立桌面工作台（曜石暗 / 陶瓷亮双主题）搭建多段全链路光路，或直接接入你常用的 AI Agent，在聊天框里完成谐振腔、热透镜、主被动调 Q、三倍频/拉曼/OPO、飞秒 CPA、薄膜镀膜与二维衍射仿真，一键交付论文级白底/暗底矢量图与可编辑 <code>.beamweft</code> 工程。</p>
         <div class="hero-actions">
           <a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 桌面版</a>
           <a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>获取 AI 工具箱</a>
@@ -75,9 +147,9 @@
   </section>
   <section class="telemetry-bar" aria-label="核心物理与系统指标">
     <div class="container telemetry-grid">
-      <div class="telem-cell"><strong lang="en">51</strong><span>确定性激光与光学求解器</span></div>
+      <div class="telem-cell"><strong lang="en">64</strong><span>确定性激光与光学求解器</span></div>
       <div class="telem-cell"><strong lang="en">≤ 8×10⁻¹⁶</strong><span>双精度解析基准精度</span></div>
-      <div class="telem-cell"><strong lang="en">CW · Q-SW · RAMAN</strong><span>谐振腔、调 Q、拉曼、镀膜与 2D 衍射</span></div>
+      <div class="telem-cell"><strong lang="en">CW · Q-SW · THG · CPA</strong><span>热腔、调 Q、三倍频/拉曼、超快与镀膜</span></div>
       <div class="telem-cell"><strong lang="en">ED25519</strong><span>纯本地离线计算与授权</span></div>
     </div>
   </section>
@@ -91,8 +163,8 @@
     <div class="container">
       <div class="section-top"><p class="section-label" lang="en">THE WORKBENCH &amp; VISUALS</p><span class="section-rule"></span></div>
       <div class="bench-grid">
-        <div class="bench-copy"><h2 id="bench-title">回到你的<br><span>实验台。</span></h2>
-          <p class="body-intro">不止倍频——从连续折叠热腔与 2D 稳定区、主动调 Q 与 Frantz–Nodvik 脉冲放大、KGW 受激拉曼全链路，到 21 层 TMM 介质膜与 2D 菲涅耳衍射，全部由同一双精度引擎实算驱动，并统一为可编辑的 <code>.beamweft</code> 工程。</p>
+        <div class="bench-copy"><h2 id="bench-title">全链路激光<br><span>实验台。</span></h2>
+          <p class="body-intro">不止倍频——从连续折叠热腔与 2D 稳定区、主被动调 Q 与 Frantz–Nodvik 脉冲放大、1064→532→355 nm 紫外三倍频与 KGW 受激拉曼全链路，到飞秒光栅 CPA、21 层 TMM 介质膜色散与 2D 菲涅耳衍射，全部由 64 项双精度求解器实算驱动，并统一为可编辑的 <code>.beamweft</code> 工程。</p>
           <div class="views" role="group" aria-label="切换四个不同物理域的动态仿真演示" hidden>
             <button type="button" data-view="raman" aria-pressed="true">拉曼全链路<span lang="en">RAMAN CHAIN</span></button>
             <button type="button" data-view="thermal" aria-pressed="false">热透镜 2D 稳定区<span lang="en">THERMAL 2D</span></button>
@@ -109,11 +181,11 @@
   <section class="downloads section" id="downloads" aria-labelledby="downloads-title">
     <canvas class="ambient-field" data-field="diffraction" aria-hidden="true"></canvas>
     <div class="container"><div class="section-top"><p class="section-label" lang="en">TWO EDITIONS</p><span class="section-rule"></span></div>
-      <div class="section-intro"><h2 id="downloads-title">选择你的<span>工作方式。</span></h2><p>同一套 51 项确定性激光物理引擎，提供独立桌面客户端与 Agent 工具箱两种形态，工程文件双向互通。</p></div>
+      <div class="section-intro"><h2 id="downloads-title">桌面工作台与<span>AI 工具箱。</span></h2><p>同一套 64 项确定性激光物理引擎（42 个原生编译内核模块），提供独立桌面客户端与 MCP Agent 工具箱两种形态，<code>.beamweft</code> 工程文件双向互通。</p></div>
       <div class="product-list">
-        <article class="product"><div class="product-text"><p class="product-meta" lang="en">DESKTOP <span>/</span> WINDOWS x64</p><h3>BeamWeft</h3><p>原生 Windows 桌面客户端（双击 <code>.exe</code> 安装启动，无需命令行）。包含暗色全链路光学画布、51 项物理求解器、元件库与文献复核，以及可随时接力的内置 Agent。</p></div>
+        <article class="product"><div class="product-text"><p class="product-meta" lang="en">DESKTOP <span>/</span> WINDOWS x64</p><h3>BeamWeft 桌面工作台</h3><p>原生 Windows 桌面客户端（双击 <code>.exe</code> 安装启动，无需命令行）。包含曜石暗/陶瓷亮双主题全链路光学画布、64 项物理求解器、统一出版级白底/暗底导出中心、元件库与文献复核，以及随时接力的内置 Agent。</p></div>
           <div class="product-foot"><a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 版</a><a class="text-link" href="#purchase">微信购买 / 申请试用</a><p>Windows x64 安装程序 · 内含计算运行时<br>导入设备许可证后可离线计算<br><a class="text-link" href="https://beamweft.com/#purchase">购买桌面授权</a></p></div></article>
-        <article class="product"><div class="product-text"><p class="product-meta" lang="en">AGENT TOOLKIT 0.3 <span>/</span> MCP + SKILL</p><h3>BeamWeft <em>AI 工具箱</em></h3><p>把 51 项物理求解器与出版级光学出图模块一键装进 Antigravity、Codex、Claude Code、WorkBuddy、TRAE 或 DeepSeek Harness——把任务资料丢进文件夹，聊天框即唯一入口。</p></div>
+        <article class="product"><div class="product-text"><p class="product-meta" lang="en">AGENT TOOLKIT 0.3 <span>/</span> MCP + SKILL</p><h3>BeamWeft <em>AI 工具箱</em></h3><p>把 64 项物理求解器、13 项 MCP/CLI 工具与出版级暗/白双底光学出图一键装进 Antigravity、Codex、Claude Code、WorkBuddy、TRAE 或 DeepSeek Harness——把任务资料丢进文件夹，聊天框即唯一入口。</p></div>
           <div class="product-foot"><a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>查看与获取 AI 工具箱</a><a class="text-link" href="./skills/beamweft-agent-toolkit/">支持宿主、命令与示例图</a></div></article>
       </div>
     </div>
@@ -127,7 +199,7 @@
           <article class="tier-card">
             <p class="tier-tag" lang="en">AGENT TOOLKIT</p>
             <h3>AI 工具箱 · 个人授权</h3>
-            <p>解锁 11 项 MCP/CLI 工具、全部 51 项确定性求解器、出版级 SVG/PNG 自动出图与 <code>.beamweft</code> 工程导出，适合习惯在 Agent 对话框中推进仿真的硕博生与研发工程师。</p>
+            <p>解锁 13 项 MCP/CLI 工具、全部 64 项确定性求解器、出版级暗/白双底 SVG/PNG 自动出图与 <code>.beamweft</code> 工程导出，适合习惯在 Agent 对话框中推进仿真的硕博生与研发工程师。</p>
           </article>
           <article class="tier-card featured">
             <p class="tier-tag" lang="en">BUNDLE · RECOMMENDED</p>

@@ -1,0 +1,122 @@
+# BeamWeft — Complete Technical & Physics Reference (v1.9.1 / Toolkit 0.3.0)
+
+> Canonical Site: https://beamweft.com/
+> Agent Toolkit Page: https://beamweft.com/skills/beamweft-agent-toolkit/
+> Official Release Channel: https://github.com/Hewei603/BeamWeft-website/releases/tag/v1.9.1
+> Platform: Windows 10 / 11 x64 (100% local offline execution, Ed25519 device-bound licensing)
+
+## 1. What BeamWeft Solves
+BeamWeft bridges the gap between lightweight paraxial cavity tools (e.g., reZonator), expensive legacy single-domain suites (e.g., LASCAD), imaging-centric ray tracers (e.g., Zemax OpticStudio), and ad-hoc Python scripts. Every calculation runs on a unified double-precision deterministic physics engine (42 Cython-compiled native modules, 64 solvers) accessible both visually in the Windows Desktop Workbench (Obsidian Dark & Ceramic Light dual themes) and programmatically through 13 symmetric MCP/CLI tools for AI agents (Claude Code, Codex, Antigravity, Cursor, WorkBuddy, TRAE, DeepSeek Harness).
+
+Both modes read and write the exact same `.beamweft` archive format—preserving geometry, material dispersion, observation planes, solver receipts, transverse field snapshots, and version history for reproducible peer handoff.
+
+## 2. Independent Numerical & Experimental Benchmarks
+- **Paraxial ABCD Resonators (Standing-Wave, Ring, Single-Pass, Brewster Plates, Oblique Lenses, Thick Lenses, GRIN)**: Verified against reZonator2 reference oracle to `<= 8×10⁻¹⁶` relative accuracy.
+- **DFG / OPA Nonlinear Three-Wave Mixing**: Manley–Rowe photon-flux conservation max relative residual `5.06×10⁻¹⁶`; supports BBO, LBO, KTP, BiBO (monoclinic point group 2 tensor), KTA, MgO:PPLN (QPM temperature tuning), KGW Raman, and arbitrary crystal orientations.
+- **Passive & Active Q-Switching**: Single-cycle energy balance relative residual `1.44×10⁻⁹` for passive Q-switched limit cycles; full four-level & quasi-three-level temperature-dependent kinetics.
+- **Ultrafast Nonlinear & Dispersion Optics (GNLSE + Treacy Grating CPA)**: 1st-order soliton propagation over 1 dispersion length max normalized pulse-shape error `7.27×10⁻⁷`; verified 800 nm 120 fs seed → chirped-mirror stretcher → Ti:Sapphire Frantz–Nodvik amplifier (`sapphire_e`) → 1200 line/mm grating compressor full chain.
+- **Thermo-Optical Resonator Fixed Point**: 38 W end-pumped plano-concave, concave-plano, and V-folded resonators achieve thermo-optical self-consistency with `< 0.5%` M² basis-refinement variation (`0.482%`, `0.394%`, `0.183%`).
+- **Thin-Film Transfer-Matrix Method (TMM)**: Independently cross-checked against external `tmm` reference for s/p reflectance, transmittance, phase, group delay (GD), GDD, and TOD across multi-layer dielectric coatings (e.g., 21-layer Ta2O5/SiO2).
+- **Measured Lab Benchmarks**: Public 12-station HeNe caustic fit / 4-station holdout achieves `7.12 µm` / `8.51 µm` RMS radius error; public Cambridge Fourier-plane diffraction holdout achieves `0.9407` relative pattern correlation.
+- **Honest Physical Boundaries**: BeamWeft never fabricates missing inputs, suppresses unconverged transverse/aperture states, or extrapolates silently. It is built for laser resonators, beam propagation, nonlinear frequency conversion, ultrafast pulses, thin films, and scalar diffraction—it does NOT replace Zemax/CODE V for wide-FOV imaging lens aberration optimization or non-sequential stray-light CAD rendering, and it never directly controls physical laser hardware.
+
+## 3. All 13 Symmetric MCP / CLI Tools (`BeamWeft Agent Toolkit 0.3.0`)
+1. `beamweft_capabilities` — Report toolkit version, engine version, license status, and available capabilities.
+2. `beamweft_catalog` — Search and filter all 64 deterministic solvers by category or keyword.
+3. `beamweft_schema` — Inspect exact JSON input/output schemas for any solver, optical layout, or chain stage.
+4. `beamweft_materials` — Query built-in Sellmeier dispersion, refractive index n(λ,T), group index, GVD, TOD, and laser medium cards.
+5. `beamweft_license_status` — Inspect local activation state and privacy-preserving hardware device request code (`BW1-...`).
+6. `beamweft_license_activate` — Import and verify an offline Ed25519 `.beamlicense` certificate.
+7. `beamweft_example` — Generate verified starter optical layouts and full-chain templates (`folded_cw`, `passive_q_mopa`, `active_q_raman`, `uv_cascade`, `ppln_dfg`, `grating_cpa`).
+8. `beamweft_run` — Solve single-segment optical layouts (standing-wave, ring, single-pass) with T/S astigmatic envelopes, stability, and observation-plane readouts.
+9. `beamweft_scan` — Execute 1D parameter sweeps and 2D stability/waist/astigmatism maps across any optical element parameters.
+10. `beamweft_study` — Run any of the 64 standalone scientific studies with optional local measurement file inputs (CSV/beam camera images).
+11. `beamweft_chain` — Compile and solve end-to-end multi-stage `SystemChain` laser systems (oscillator → amplifier → SHG/THG/SFG/DFG/OPO/Raman → grating compressor → receiver + 2D transverse field snapshots) and export `.beamweft` archives + overview figures.
+12. `beamweft_render` — Render dark or paper-light publication-grade SVG/PNG schematics, beam-radius profiles, 2D spot heatmaps, and multi-panel chain overviews.
+13. `beamweft_inspect_package` — Read and verify native `.beamweft` archives created by either Desktop Workbench or Agent Toolkit.
+
+## 4. Complete Catalog of All 64 Deterministic Physics Solvers
+
+### Resonators & Paraxial Optics (14)
+- `analyze_optical_system` — Paraxial Gaussian propagation, standing-wave/ring eigenmodes, stability, and T/S beam envelopes.
+- `analyze_observation_planes` — Multi-path coplanar observation-plane beam evaluation.
+- `analyze_cavity_misalignment` — Mirror tilt and lens decenter closed-orbit misalignment sensitivity.
+- `hermite_gaussian_cavity_mode` — Higher-order Hermite–Gaussian transverse resonator modes and Gouy phase shifts.
+- `propagate_paraxial_sections` — Multi-section medium propagation with oblique interface refraction.
+- `aligned_lens_power` — Dual-axis thin lens / Coddington oblique focal power.
+- `principal_axis_transmission` — Linear polarizer / waveplate principal-axis transmission.
+- `faraday_isolator` — Non-reciprocal Faraday isolator transmission and isolation loss.
+- `active_q_gate_transmission` — Electro-optic / acousto-optic Q-switch gate transmission.
+- `gaussian_fiber_injection` — Single-mode optical fiber end-face Gaussian mode coupling efficiency.
+- `compare_section_modes` — Mode overlap comparison between two beams at a registered cross-section.
+- `compare_transverse_centers` — Observation-plane transverse beam centroid offset comparison.
+- `solve_port_network` — Multi-port interferometric / beam-splitter optical port network solver.
+- `spatial_port_field` — Transverse 2D spatial optical field propagation through a port network.
+
+### Thermo-Optics & Laser Dynamics (15)
+- `coupled_laser_scan` — End-pumped solid-state laser self-consistent thermo-optical closed-loop scan.
+- `scan_bound_thermal_cavity` — Pump-bound thermal resonator stability & output power scan.
+- `scan_saved_thermal_cavity` — Saved optical layout thermo-optical closed-loop scan.
+- `search_coupled_laser_targets` — Multi-variable cavity & laser target parameter search/optimization.
+- `radial_heat_balance` — Cylindrical gain medium steady-state radial temperature distribution.
+- `side_cooled_crystal_response` — Deposited heat load, thermal lensing dioptric power, and aberration response.
+- `absorbed_mode_area` — Axial pump-signal mode overlap and effective mode area along a gain rod/crystal.
+- `four_level_modal_gain` — Steady-state four-level small-signal modal gain.
+- `cw_roundtrip_balance` — Continuous-wave small-signal round-trip gain-loss balance.
+- `cw_saturated_output` — Four-level and quasi-three-level CW Rigrod saturated output power.
+- `active_q_switch` — Four-level active Q-switching periodic pulse dynamics (pulse energy, width, peak power).
+- `passive_q_switch` — Saturable-absorber (e.g., Cr:YAG) passive Q-switching limit-cycle dynamics.
+- `frantz_nodvik_amplifier` — Frantz–Nodvik short-pulse energy extraction and saturation amplification.
+- `measured_modal_gain` — Weak-probe experimental modal gain curve analysis.
+- `lookup_laser_medium` — Reference spectroscopic and thermal parameters for common laser gain media (Nd:YAG, Nd:YVO4, Yb:YAG, Ti:Sapphire, etc.).
+
+### Nonlinear Frequency Conversion & Stimulated Raman (11)
+- `compute_phase_match` — Birefringent (Type I/II, principal & general planes) and QPM crystal phase-matching angles/temperatures, walkoff, acceptance bandwidths, and `d_eff`.
+- `crystal_directional_conversion` — Tensor projection along crystal axes and single-pass conversion efficiency.
+- `single_pass_shg` — Single-pass second-harmonic generation (SHG) with pump depletion.
+- `single_pass_sfg` — Single-pass sum-frequency generation (SFG, e.g., 1064+532→355 nm THG) with depletion.
+- `single_pass_dfg_opa` — Single-pass difference-frequency generation (DFG) and optical parametric amplification (OPA).
+- `single_pass_raman` — Single-pass stimulated Raman scattering (SRS, e.g., KGW 901 cm⁻¹) with phonon heat load.
+- `intracavity_shg_cw` — Continuous-wave intracavity frequency doubling equilibrium.
+- `nanosecond_opo_model` — Singly resonant nanosecond optical parametric oscillator (OPO) dynamics.
+- `resolved_crystal_pulse` — Time-resolved pulse conversion across coupled nonlinear crystal parameters.
+- `nonlinear_waveform_cascade` — Multi-stage nonlinear crystal cascade (e.g., SHG → THG → FHG or Raman → SHG) on full time waveforms with 2D spatial walkoff & diffraction.
+- `lookup_nonlinear_crystal` — Reference catalog of nonlinear & Raman crystals (BBO, LBO, KTP, BiBO, MgO:PPLN, KGW, etc.).
+
+### Wave Optics, Ray Tracing & Thin-Film Coatings (8)
+- `compute_coating` — Multi-layer dielectric thin-film transfer-matrix method (TMM) for s/p reflectance, transmittance, phase, GD, GDD, and TOD vs wavelength and AOI.
+- `propagate_coherent_field` — 2D scalar Fresnel FFT coherent field propagation through hard/soft apertures and phase optics.
+- `lens_focal_intensity` — Ideal lens back-focal-plane Fraunhofer/Fresnel diffraction intensity distribution.
+- `sample_coherent_intensity_map` — Sampling and moment extraction on stored 2D coherent intensity fields.
+- `assemble_ray_bundle` — Construct weighted geometric ray bundles from position, angle, and flux tables.
+- `propagate_ray_bundle` — Propagate weighted ray ensembles through paraxial/optical sequences.
+- `sample_phase_space_source` — Extended-source phase-space boundary sampling.
+- `compare_pulse_surface_load` — Single-pulse fluence and optical coating/crystal LIDT damage threshold audit.
+
+### Experimental Measurement, Caustic & Image Fitting (8)
+- `fit_beam_caustic` — ISO 11146 beam caustic M², waist position, waist radius, and divergence fitting from measured stations.
+- `predict_caustic_widths` — Predict beam radii at arbitrary axial planes from a fitted experimental caustic.
+- `measure_image_moments` — Second-moment (`D4σ`) centroid, radii, ellipticity, and orientation from beam-profiler camera images.
+- `compare_intensity_maps` — Registered 2D spatial correlation and residual comparison between simulated and camera intensity maps.
+- `fit_transverse_registration` — Fiducial-based coordinate transform fitting between two transverse camera/bench frames.
+- `findlay_clay_analysis` — Findlay–Clay laser threshold vs output-coupler loss linear regression.
+- `caird_analysis` — Caird slope-efficiency vs output-coupler transmission internal-loss fitting.
+- `fit_power_curve` — Experimental pump-power vs output-power threshold and slope fitting.
+
+### Full-Chain System Adapters (6)
+- `pump_budget_operating_points` — Convert optical pump-arm power budgets into gain-stage operating points.
+- `continuous_power_waveform` — Construct quasi-CW power waveforms for downstream nonlinear cascades.
+- `transform_limited_input` — Generate transform-limited ultrafast Gaussian/sech² seed pulses.
+- `cw_traveling_amplifier` — Steady-state CW traveling-wave saturated optical amplifier adapter.
+- `prepare_crystal_drive` — Crystal entrance linear-polarization projection and independent seed injection.
+- `waveform_receiver_readout` — Channel-specific receiver energy, average power, peak power, and 2D spot readout.
+
+### Ultrafast Optics & Dispersion (2)
+- `ultrafast_dispersion_compressor` — Chirped mirror, material prism, and Treacy grating pair dispersion (GDD/TOD) pulse stretcher & compressor.
+- `ultrafast_pulse_propagation` — Split-step Fourier generalized nonlinear Schrödinger equation (GNLSE) ultrashort pulse propagation with GVD, TOD, SPM, self-steepening, and Raman response.
+
+## 5. Comparison Summary (BeamWeft vs Alternatives)
+- **vs reZonator2**: reZonator2 excels at fast free cold-cavity ABCD modeling, but lacks thermal fixed-point solving, Q-switching, nonlinear SHG/THG/OPO/Raman cascades, thin-film TMM, and AI MCP integration. BeamWeft matches reZonator2 to `<= 8×10⁻¹⁶` on cold cavities while extending across the full laser chain.
+- **vs LASCAD / RP Resonator**: LASCAD offers deep 3D FEA thermal modeling and RP Resonator offers flexible scripting, but both are expensive legacy tools without native AI Agent MCP tooling or unified dark/light modern desktop + agent bidirectional project workflows.
+- **vs Zemax OpticStudio**: Zemax is the gold standard for imaging/non-sequential ray tracing, not closed-loop resonator oscillation or multi-stage nonlinear Q-switched dynamics. BeamWeft complements Zemax by designing the laser cavity & frequency conversion chain end-to-end.
+- **vs Open-Source Python Libraries (LightPipes / OpenCavity / Photonics MCP)**: Open-source libraries require substantial custom glue code and lack unified engineering handoff, visual bench editing, and verified multi-physics full-chain solvers. BeamWeft ships 64 verified deterministic solvers out of the box with both GUI and MCP interfaces.

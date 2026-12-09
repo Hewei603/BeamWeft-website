@@ -1,0 +1,21 @@
+{
+  "name": "BeamWeft · 激光光学仿真工作台",
+  "short_name": "BeamWeft",
+  "description": "64 项确定性激光物理求解器、多段全链路光学画布与 13 项 MCP/CLI AI 工具箱",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c100d",
+  "theme_color": "#0c100d",
+  "icons": [
+    {
+      "src": "./assets/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "./favicon.ico",
+      "sizes": "16x16 32x32 48x48 64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}
