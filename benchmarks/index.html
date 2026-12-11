@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>独立物理验证与精度基准白皮书 · BeamWeft Verification Benchmarks</title>
+  <meta name="description" content="BeamWeft 独立物理验证与软件横向对比报告：与 reZonator2 对拍偏差 <= 8e-16，DFG/OPA Manley-Rowe 守恒残差 5.06e-16，被动调 Q 单周期能量残差 1.44e-9，孤子误差 7.27e-7，HeNe 实测光斑留出 RMS 7.12 µm。">
+  <link rel="canonical" href="https://beamweft.com/benchmarks/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BeamWeft 独立物理验证与精度基准白皮书 (Verification Benchmarks)">
+  <meta property="og:description" content="公开可核验的双精度物理基准数据，以及 BeamWeft 与 reZonator、LASCAD、SNLO、RP Resonator、Zemax 的工程能力边界对比。">
+  <meta property="og:url" content="https://beamweft.com/benchmarks/">
+  <meta property="og:image" content="https://beamweft.com/kb/assets/thermal-cavity-stability-dark.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/kb/kb.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "BeamWeft 独立物理验证与精度基准白皮书 (Independent Verification Benchmarks)",
+        "url": "https://beamweft.com/benchmarks/",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "author": {"@type": "Organization", "name": "Tundrak · BeamWeft"},
+        "publisher": {"@type": "Organization", "name": "Tundrak", "url": "https://beamweft.com/"},
+        "inLanguage": ["zh-CN", "en"],
+        "about": ["Laser Resonator Simulation", "ABCD Matrix", "Manley-Rowe Conservation", "Thermal Lensing", "Passive Q-Switching", "GNLSE Soliton"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "BeamWeft 与 reZonator2 的近轴谐振腔计算结果一致吗？",
+            "acceptedAnswer": {"@type": "Answer", "text": "在驻波腔、环形腔、厚透镜、GRIN 透镜及布儒斯特/斜入射像散分轴基准上，BeamWeft 与独立 reZonator2 参考实现的最大归一化偏差 <= 8e-16（双精度机器精度量级）。"}
+          },
+          {
+            "@type": "Question",
+            "name": "当强热球差或硬边孔径截断导致横模 M² 无法收敛时，BeamWeft 会怎么处理？",
+            "acceptedAnswer": {"@type": "Answer", "text": "BeamWeft 绝不截断或伪造未收敛的数值。当硬边截断导致角向二阶矩发散或基阶加密残差超过 0.5% 判据时，求解器显式返回 partial/unconverged 状态并保留完整基阶加密历史供工程师核查。"}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="kb-top">
+  <div class="kb-nav-shell">
+    <a class="kb-brand" href="/"><img src="/assets/icon-192.png" alt="BeamWeft" width="30" height="30"><span>BeamWeft</span></a>
+    <nav class="kb-nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/kb/">知识库</a>
+      <a href="/tools/">在线计算器</a>
+      <a href="/benchmarks/" aria-current="page">基准验证</a>
+      <a href="/skills/beamweft-agent-toolkit/">AI 工具箱</a>
+      <a href="/#purchase">试用与授权</a>
+      <button type="button" class="kb-theme-btn" data-theme-toggle aria-pressed="false">☀ 纸白阅读</button>
+    </nav>
+  </div>
+</header>
+
+<main class="kb-wrap">
+  <nav class="kb-crumb" aria-label="面包屑"><a href="/">BeamWeft</a> <span>/</span> <span>独立物理验证基准 · Benchmarks</span></nav>
+
+  <section class="kb-hero">
+    <p class="kb-eyebrow">INDEPENDENT NUMERICAL &amp; EXPERIMENTAL VERIFICATION</p>
+    <h1>独立物理验证与精度基准白皮书</h1>
+    <p class="kb-subtitle">商业光学软件的公信力来自可复现的数学守恒律、第三方独立参考实现交叉对拍与真实实验室数据留出检验，而非黑盒宣传。本文公开 BeamWeft v1.9.1（64 项双精度求解器 · 42 个原生编译模块 · 2,043 项自动化测试）的核心验收数值与软件边界对比。</p>
+    <div class="kpi-row">
+      <div class="kpi-box"><strong>≤ 8×10⁻¹⁶</strong><span>reZonator2 近轴腔对拍偏差</span></div>
+      <div class="kpi-box"><strong>5.06×10⁻¹⁶</strong><span>DFG/OPA Manley–Rowe 残差</span></div>
+      <div class="kpi-box"><strong>1.44×10⁻⁹</strong><span>被动调 Q 单周期能量残差</span></div>
+      <div class="kpi-box"><strong>7.27×10⁻⁷</strong><span>一阶孤子 1 L_D 脉形误差</span></div>
+      <div class="kpi-box"><strong>2,043 项</strong><span>全栈物理/打包/UI 回归全绿</span></div>
+    </div>
+  </section>
+
+  <div class="kb-layout">
+    <article class="kb-article">
+      <h2 id="summary-table">一、核心物理守恒与独立对拍基准总表</h2>
+      <p>下表所有残差均为 BeamWeft v1.9.1 在 CPython 3.11–3.14（Windows x64 原生编译 `.pyd` 与源码双对照）下的实测验收结果，未采用任何针对特定波长或晶体的经验修补：</p>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>物理域 / 基准项</th>
+              <th>独立参考或守恒律</th>
+              <th>实测最大偏差 / 残差</th>
+              <th>验收判据与说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>近轴 ABCD 谐振腔（驻波 / 环形 / 厚透镜 / GRIN / 布儒斯特）</td>
+              <td>开源 reZonator2 独立参考实现 + 解析解</td>
+              <td><strong>≤ 8.0×10⁻¹⁶</strong></td>
+              <td>半迹 (A+D)/2、束腰半径 w(z)、波前曲率 R(z) 及 T/S 分轴像散达双精度极限</td>
+            </tr>
+            <tr>
+              <td>三波混频 DFG / OPA 非线性耦合方程</td>
+              <td>Manley–Rowe 光子通量守恒定律</td>
+              <td><strong>5.06×10⁻¹⁶</strong></td>
+              <td>无损介质下泵浦、信号、闲频光子通量差精确守恒，步长加密自检通过</td>
+            </tr>
+            <tr>
+              <td>Cr:YAG 被动调 Q 激光动力学</td>
+              <td>单周期能量收支与极限环闭合</td>
+              <td><strong>1.44×10⁻⁹</strong></td>
+              <td>反转粒子数、饱和吸收体漂白与输出脉冲能量周期间自洽闭合</td>
+            </tr>
+            <tr>
+              <td>GNLSE 超短脉冲一阶光学孤子传播</td>
+              <td>解析双曲正割孤子 sech(t/T₀)（传播 1 个色散长度 L_D）</td>
+              <td><strong>7.27×10⁻⁷</strong></td>
+              <td>分步傅里叶（SSFM）同时检验色散算符与自相位调制非线性步长精度</td>
+            </tr>
+            <tr>
+              <td>38 W 端泵热腔（平凹 / 凹平 / V 形折叠）</td>
+              <td>光-热固定点迭代 + LG 横模基阶加密</td>
+              <td><strong>0.183% – 0.482%</strong></td>
+              <td>三种腔型均达光热固定点，基阶加密后 M² 相对变化均 &lt; 0.5% 判据</td>
+            </tr>
+            <tr>
+              <td>多层介质膜传递矩阵（TMM）反射率 / 相位 / GDD</td>
+              <td>独立开源 <code>tmm</code> 库 + 能量守恒 R + T = 1</td>
+              <td><strong>&lt; 10⁻¹³</strong></td>
+              <td>支持斜入射 s/p 偏振、吸收膜系与群延迟色散（GDD / TOD）高精度求导</td>
+            </tr>
+            <tr>
+              <td>实测 HeNe 焦散光束留出验证（12 训练 / 4 留出站位）</td>
+              <td>实验室实测二维相机光斑二阶矩（D4σ/2）</td>
+              <td><strong>7.12 µm (T) / 8.51 µm (S)</strong></td>
+              <td>仅用训练站位拟合 ABCD 传播并在未见留出站位验证 RMS 预测误差</td>
+            </tr>
+            <tr>
+              <td>42 个原生编译模块跨 Python 版本一致性</td>
+              <td>CPython 3.11 / 3.12 / 3.13 / 3.14 复算 41 项物理标量</td>
+              <td><strong>≤ 7.55×10⁻¹⁵</strong></td>
+              <td>原生二进制模块与纯源码参考计算归一化偏差 &lt; 10⁻¹⁴</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="honest-refusal">二、诚实物理边界与“未收敛拒报”原则</h2>
+      <p>大多数通用 AI 聊天工具在面对光学设计问题时会编造参数或强行给出看似合理的错误数字。BeamWeft 遵循严格的<strong>“确定性物理契约”</strong>：</p>
+      <ul>
+        <li><strong>硬边孔径强截断不伪造 M²</strong>：理想硬边光阑在有限振幅处截断时，全平面角向二阶矩在数学上发散。求解器保留未收敛状态与各阶加密历史（<code>basis_edge_fraction</code>），明确提示需采用有限过渡边宽度或改用直接 2D 衍射传播，绝不截断硬报假 M²。</li>
+        <li><strong>非线性网格高频越界拦截</strong>：在 2D+1D 空间走离与强泵浦耗尽计算中，若光束抵达网格边界或空间频谱超出近轴采样上限，引擎自动标记 <code>partial</code> 并指明具体阶段与扩网格建议。</li>
+        <li><strong>真实晶体对称性建模</strong>：例如单斜点群 2 晶体 BiBO 按真实晶轴与介电主轴夹角投影有效非线性张量，不使用简化的正交近似。</li>
+      </ul>
+
+      <h2 id="software-comparison">三、主流固体激光仿真软件横向客观对比</h2>
+      <p>不同光学软件针对的物理域不同，没有一款工具适合所有光学任务。下表客观列出 BeamWeft 与行业主流软件的定位边界：</p>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>软件</th>
+              <th>核心强项</th>
+              <th>典型局限</th>
+              <th>适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>BeamWeft</strong></td>
+              <td>64 项确定性求解器、多段全链路 <code>SystemChain</code>（热腔+调Q+三倍频/拉曼/CPA 联动）、13 项原生 MCP/CLI AI 协同、出版级双底导出、纯本地离线</td>
+              <td>目前聚焦近轴展开光路、准二维/径向光热与标量 2D+1D 衍射，暂不含三维 CAD 机械热应力有限元（FEA）</td>
+              <td>全固态/非线性/超快激光整机设计、科研课题组、AI 辅助快速腔型与变频寻优</td>
+            </tr>
+            <tr>
+              <td><strong>reZonator2</strong></td>
+              <td>轻量开源、冷腔 ABCD 矩阵与 2D 稳定图直观快捷</td>
+              <td>不含自洽热透镜固定点、主被动调 Q、多级非线性频率变换与超快色散</td>
+              <td>基础静态谐振腔 ABCD 教学与快速冷腔草算</td>
+            </tr>
+            <tr>
+              <td><strong>LASCAD</strong></td>
+              <td>3D 有限元（FEA）热形变与端面弯曲分析成熟</td>
+              <td>授权昂贵、界面陈旧、缺乏现代多级非线性/超快全链路与 AI Agent 接口</td>
+              <td>极高功率棒状/板条晶体精细 3D 热力学应力校核</td>
+            </tr>
+            <tr>
+              <td><strong>SNLO</strong></td>
+              <td>单级非线性晶体相位匹配角、走离与接收角经典标准工具</td>
+              <td>仅覆盖单级晶体计算，不处理上游谐振腔、热透镜或完整激光链路耦合</td>
+              <td>单一非线性晶体切角与相位匹配快速查表</td>
+            </tr>
+            <tr>
+              <td><strong>RP Resonator / Fiber Power</strong></td>
+              <td>脚本能力强、光子学物理模型严谨</td>
+              <td>脚本驱动学习曲线较陡，缺乏交互式多段全链路可视化画布与现代 MCP 工具协议</td>
+              <td>习惯纯脚本建模的光纤与固体激光资深专家</td>
+            </tr>
+            <tr>
+              <td><strong>Zemax OpticStudio</strong></td>
+              <td>成像镜头优化、公差分析与非序列杂散光行业标准</td>
+              <td>并非为激光闭合谐振腔、调 Q 速率方程与非线性脉冲转换而建</td>
+              <td>成像光学系统、扩束镜/扫描振镜、非序列照明与机械光路</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="end-to-end-blind">四、8 套大型复杂激光系统全链路盲测记录</h2>
+      <p>所有端到端多级系统均在隔离环境下通过统一 API 与 MCP 同步复算验证，产出可双向互读的 <code>.beamweft</code> 工程包：</p>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>盲测整机系统</th>
+              <th>节点数</th>
+              <th>物理链路与核心结果</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/kb/355nm-lbo-thg/">1064→532→355 nm 紫外三倍频整机</a></td>
+              <td>8 节点</td>
+              <td>折叠主动调 Q 1064 nm（13.27 W）→ LBO-I 12 mm → LBO-II 12 mm → <strong>354.67 nm：709.7 µJ / 105.8 kW 峰值</strong></td>
+              <td><strong>completed</strong></td>
+            </tr>
+            <tr>
+              <td><a href="/kb/femtosecond-grating-cpa/">800 nm 飞秒光栅 CPA 全链路</a></td>
+              <td>10 节点</td>
+              <td>120 fs 种子 → 啁啾镜展宽 → 钛宝石放大 → 1200 line/mm 光栅压缩 → <strong>3.000 nJ / 23.39 kW 峰值</strong></td>
+              <td><strong>completed</strong></td>
+            </tr>
+            <tr>
+              <td><a href="/kb/kgw-raman-yellow-laser/">1064→1176.8 nm KGW 拉曼全链路</a></td>
+              <td>7 节点</td>
+              <td>主动调 Q 热腔 → 20 mm KGW（901 cm⁻¹，E∥Nm）受激拉曼转换与二维接收光斑</td>
+              <td><strong>completed</strong></td>
+            </tr>
+            <tr>
+              <td>1064 + 1550 → 3393 nm MgO:PPLN 差频</td>
+              <td>8 节点</td>
+              <td>65 ℃ 准相位匹配（QPM）15 mm MgO:PPLN 差频输出 3393.42 nm</td>
+              <td><strong>completed</strong></td>
+            </tr>
+            <tr>
+              <td>1064→355→266 nm 深紫外四倍频级联</td>
+              <td>10 节点</td>
+              <td>4 波长共画布 BBO 双级和频级联（含走离与旁观波折射率）</td>
+              <td><strong>completed</strong></td>
+            </tr>
+            <tr>
+              <td>1064 nm 被动调 Q 微片 MOPA</td>
+              <td>6 节点</td>
+              <td>Cr:YAG 被动调 Q 微片腔 + 单程预储能放大 → <strong>1.965 µJ / 671.1 W 峰值</strong></td>
+              <td><strong>completed</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <aside class="kb-toc" aria-label="页面目录">
+      <h2>ON THIS PAGE</h2>
+      <ul>
+        <li><a href="#summary-table">一、核心物理守恒与对拍基准</a></li>
+        <li><a href="#honest-refusal">二、诚实物理边界与拒报原则</a></li>
+        <li><a href="#software-comparison">三、主流激光软件横向对比</a></li>
+        <li><a href="#end-to-end-blind">四、8 套大型复杂系统盲测</a></li>
+      </ul>
+      <hr style="border:0;border-top:1px solid var(--hair);margin:14px 0;">
+      <h2>RELATED NOTES</h2>
+      <ul>
+        <li><a href="/kb/355nm-lbo-thg/">355 nm 紫外三倍频仿真</a></li>
+        <li><a href="/kb/thermal-lensing-resonator/">38 W 端泵折叠热腔指南</a></li>
+        <li><a href="/kb/kgw-raman-yellow-laser/">KGW 受激拉曼黄光级联</a></li>
+        <li><a href="/tools/">免费在线光学计算器</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <section class="kb-cta">
+    <div>
+      <h3>想要在自己的激光数据上亲自核验 BeamWeft 精度？</h3>
+      <p>扫码添加 Tundrak 官方企业微信或致信 <code>contact@beamweft.com</code> 领取短期免费体验证，也欢迎咨询实验室/企业定制全链路建模与仿真验证服务。</p>
+      <div class="kb-actions">
+        <a class="kb-btn primary" href="/#purchase">申请免费体验证</a>
+        <a class="kb-btn" href="/kb/">浏览全部知识库算例</a>
+        <a class="kb-btn" href="/tools/">试用免费在线计算器</a>
+      </div>
+    </div>
+    <div class="kb-qr-mini">
+      <img src="/assets/wecom-qr.png" alt="Tundrak BeamWeft 企业微信二维码" width="104" height="104" loading="lazy">
+      <span>微信扫码<br>领试用 / 问技术</span>
+    </div>
+  </section>
+</main>
+
+<footer class="kb-footer">
+  <div class="kb-footer-in">
+    <span>© 2026 Tundrak · BeamWeft</span>
+    <nav>
+      <a href="/">首页</a>
+      <a href="/kb/">知识库</a>
+      <a href="/tools/">在线计算器</a>
+      <a href="/benchmarks/">基准验证</a>
+      <a href="/skills/beamweft-agent-toolkit/">AI 工具箱</a>
+    </nav>
+  </div>
+</footer>
+<script src="/kb/kb.js" defer></script>
+</body>
+</html>

@@ -5,7 +5,16 @@
 ## Core Pages
 - [BeamWeft Official Homepage](https://beamweft.com/): Product overview, interactive cavity demo, real-solver simulation videos, Windows desktop download, and offline licensing.
 - [BeamWeft Agent Toolkit (MCP + CLI + Skill)](https://beamweft.com/skills/beamweft-agent-toolkit/): One-line Windows setup for Antigravity, Codex, Claude Code, WorkBuddy, TRAE, DeepSeek Harness, and generic stdio MCP hosts, plus the 1064→1176.8 nm KGW Raman full-chain example.
+- [Photonics Knowledge Base Index](https://beamweft.com/kb/): Bilingual worked laser engineering case notes backed by real BeamWeft solver runs and dual dark/paper-light figures.
+- [Free Online Photonics Calculators (4-in-1)](https://beamweft.com/tools/): Zero-login browser calculators for Gaussian beam single-lens focusing (live SVG), two-mirror g1*g2 stability diagrams (live SVG), Treacy grating pair GDD/TOD, and SHG/SFG/DFG/Raman wavelength & quantum-limit conversion.
+- [Independent Verification Benchmarks](https://beamweft.com/benchmarks/): Full accuracy audit vs reZonator2, Manley–Rowe conservation, passive Q-switch energy balance, GNLSE soliton error, HeNe experimental holdout, and objective comparison with reZonator, LASCAD, SNLO, RP Resonator, and Zemax.
 - [Complete Technical Reference (llms-full.txt)](https://beamweft.com/llms-full.txt): Full catalog of all 64 deterministic physics solvers, all 13 MCP/CLI tools, independent verification benchmarks, physical boundaries, and software comparison.
+
+## Worked Engineering Notes (Photonics Encyclopedia)
+- [1064→532→355 nm LBO UV THG Full-Chain Note](https://beamweft.com/kb/355nm-lbo-thg/): LBO-I (xy) + LBO-II (yz) phase matching, 1:1 photon balance, spatial walkoff 2D UV spot asymmetry (`354.67 nm`, `733.9 µJ`, `w = 146.1 µm`), and folded-cavity THG benchmark (`709.7 µJ / 105.8 kW`).
+- [High-Power End-Pumped Thermal Lensing & Folded Cavity Guide](https://beamweft.com/kb/thermal-lensing-resonator/): 1030 nm Yb:YAG 14° folded cavity T/S astigmatic stability curves (`f_th = 80..500 mm`), dynamic mode-matching sensitivity, 38 W thermo-optical fixed point, and LG transverse-mode M² `< 0.5%` convergence with honest hard-aperture refusal.
+- [1064→1176.8 nm KGW Stimulated Raman & 588.4 nm Yellow SHG Cascade](https://beamweft.com/kb/kgw-raman-yellow-laser/): KGW `901 cm⁻¹` (`E∥Nm`) Raman gain-guiding waist compression (`~46 µm`), quantum-defect heat load, spectator-wave Sellmeier dispersion, and cascaded LBO-I yellow SHG boundaries.
+- [800 nm Femtosecond Grating CPA Dispersion Management Guide](https://beamweft.com/kb/femtosecond-grating-cpa/): Treacy parallel grating pair analytical GDD/TOD formulas, 100-pass chirped-mirror stretcher (`+100,000 fs²`), 3 mm Ti:Sapphire (`sapphire_e`) Frantz–Nodvik amplification, and 1200 line/mm compression back to `121 fs / 23.39 kW`.
 
 ## Two Interoperable Editions (Shared `.beamweft` Project Format)
 1. **BeamWeft Desktop Workbench (Windows x64, v1.9.1)**: Native WebView2 desktop client with Obsidian Dark & Ceramic Light dual themes, single-segment and multi-stage full-chain (`SystemChain`) optical canvases, 1D/2D live draft stability scans, 64-solver instrument catalog, built-in AI copilot, and publication-grade Paper Light / Slide Dark SVG, 2× PNG, BOM CSV, and HTML/PDF report export.

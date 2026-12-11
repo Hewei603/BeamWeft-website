@@ -2,6 +2,9 @@
 
 > Publisher: Tundrak
 > Canonical Site: https://beamweft.com/
+> Knowledge Base: https://beamweft.com/kb/
+> Free Online Calculators: https://beamweft.com/tools/
+> Independent Verification Benchmarks: https://beamweft.com/benchmarks/
 > Agent Toolkit Page: https://beamweft.com/skills/beamweft-agent-toolkit/
 > Official Release Channel: https://github.com/Hewei603/BeamWeft-website/releases/tag/v1.9.1
 > Official Contact: contact@beamweft.com (WeCom QR & trial requests at https://beamweft.com/#purchase)
@@ -122,3 +125,12 @@ Both modes read and write the exact same `.beamweft` archive format—preserving
 - **vs LASCAD / RP Resonator**: LASCAD offers deep 3D FEA thermal modeling and RP Resonator offers flexible scripting, but both are expensive legacy tools without native AI Agent MCP tooling or unified dark/light modern desktop + agent bidirectional project workflows.
 - **vs Zemax OpticStudio**: Zemax is the gold standard for imaging/non-sequential ray tracing, not closed-loop resonator oscillation or multi-stage nonlinear Q-switched dynamics. BeamWeft complements Zemax by designing the laser cavity & frequency conversion chain end-to-end.
 - **vs Open-Source Python Libraries (LightPipes / OpenCavity / Photonics MCP)**: Open-source libraries require substantial custom glue code and lack unified engineering handoff, visual bench editing, and verified multi-physics full-chain solvers. BeamWeft ships 64 verified deterministic solvers out of the box with both GUI and MCP interfaces.
+
+## 6. Public Knowledge Base, Benchmarks & Free Online Calculators
+- **Knowledge Base Hub** (`https://beamweft.com/kb/`): Worked engineering case notes with real BeamWeft solver plots (dark & paper-light themes).
+  - `https://beamweft.com/kb/355nm-lbo-thg/` — 1064→532→355 nm LBO-I/LBO-II UV THG phase matching, 1:1 photon balance, 2D spatial walkoff spot (`733.9 µJ`, `w = 146.1 µm`), and folded-cavity THG (`709.7 µJ / 105.8 kW`).
+  - `https://beamweft.com/kb/thermal-lensing-resonator/` — 1030 nm Yb:YAG 14° folded thermal cavity T/S stability curves (`f_th = 80..500 mm`), dynamic mode-matching, and 38 W end-pumped LG M² `< 0.5%` convergence.
+  - `https://beamweft.com/kb/kgw-raman-yellow-laser/` — 1064→1176.82 nm KGW (`901 cm⁻¹`, `E∥Nm`) Raman gain-guiding waist compression (`~46 µm`) and cascaded 588.41 nm LBO-I yellow SHG boundaries.
+  - `https://beamweft.com/kb/femtosecond-grating-cpa/` — 800 nm 120 fs → 2.31 ps → 121 fs / 23.39 kW Ti:Sapphire Treacy grating CPA (`1200 line/mm @ 34°`) dispersion budget.
+- **Free Online Photonics Calculators** (`https://beamweft.com/tools/`): Browser-native Gaussian single-lens focusing (SVG), two-mirror `g1*g2` stability diagram (SVG), Treacy grating pair GDD/TOD, and SHG/SFG/DFG/Raman wavelength & quantum-limit calculator.
+- **Independent Verification Whitepaper** (`https://beamweft.com/benchmarks/`): All 8 quantitative accuracy benchmarks, 8 complex blind-test chains, and a 6-software boundary comparison table.
