@@ -148,16 +148,22 @@
     const poly1 = `M${gx(0).toFixed(1)},${gy(0).toFixed(1)} L${gx(0).toFixed(1)},${gy(lim).toFixed(1)} ` + q1.map(p => 'L' + p).join(' ') + ` L${gx(lim).toFixed(1)},${gy(0).toFixed(1)} Z`;
     const poly3 = `M${gx(0).toFixed(1)},${gy(0).toFixed(1)} L${gx(0).toFixed(1)},${gy(-lim).toFixed(1)} ` + q3.map(p => 'L' + p).join(' ') + ` L${gx(-lim).toFixed(1)},${gy(0).toFixed(1)} Z`;
 
+    const dotX = gx(g1), dotY = gy(g2);
+    const labelLeft = g1 > lim * 0.35;
+    const labelBelow = g2 > lim * 0.55;
+    const lblX = (dotX + (labelLeft ? -10 : 10)).toFixed(1);
+    const lblY = (dotY + (labelBelow ? 16 : -10)).toFixed(1);
+
     $('c-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="g1-g2 谐振腔稳定性图">
       <path d="${poly1}" fill="var(--teal)" fill-opacity="0.16" stroke="var(--teal)" stroke-opacity="0.55" stroke-width="1.2"/>
       <path d="${poly3}" fill="var(--teal)" fill-opacity="0.16" stroke="var(--teal)" stroke-opacity="0.55" stroke-width="1.2"/>
       <line x1="${pad}" y1="${gy(0).toFixed(1)}" x2="${W - pad}" y2="${gy(0).toFixed(1)}" stroke="var(--hair-strong)"/>
       <line x1="${gx(0).toFixed(1)}" y1="${pad}" x2="${gx(0).toFixed(1)}" y2="${H - pad}" stroke="var(--hair-strong)"/>
-      <circle cx="${gx(g1).toFixed(1)}" cy="${gy(g2).toFixed(1)}" r="6" fill="${stable ? 'var(--accent)' : '#f87171'}" stroke="var(--bg)" stroke-width="2"/>
-      <text x="${(gx(g1) + 10).toFixed(1)}" y="${(gy(g2) - 6).toFixed(1)}" fill="var(--text)" font-size="11" font-family="var(--mono)">(${fmt(g1, 3)}, ${fmt(g2, 3)})</text>
+      <circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="6" fill="${stable ? 'var(--accent)' : '#f87171'}" stroke="var(--bg)" stroke-width="2"/>
+      <text x="${lblX}" y="${lblY}" text-anchor="${labelLeft ? 'end' : 'start'}" fill="var(--text)" font-size="11" font-family="var(--mono)">(${fmt(g1, 3)}, ${fmt(g2, 3)})</text>
       <text x="${W - pad}" y="${(gy(0) - 6).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">g₁</text>
       <text x="${(gx(0) + 8).toFixed(1)}" y="${pad + 10}" fill="var(--muted)" font-size="11" font-family="var(--mono)">g₂</text>
-      <text x="${gx(lim * 0.55).toFixed(1)}" y="${gy(lim * 0.35).toFixed(1)}" fill="var(--teal)" font-size="10.5" font-family="var(--mono)">STABLE (0&lt;g₁g₂&lt;1)</text>
+      <text x="${W - pad}" y="${pad + 10}" text-anchor="end" fill="var(--teal)" font-size="10.5" font-family="var(--mono)">STABLE REGION: 0 &lt; g₁g₂ &lt; 1</text>
     </svg>`;
   }
 
