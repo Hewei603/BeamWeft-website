@@ -1,14 +1,17 @@
 # BeamWeft — Complete Technical & Physics Reference (v1.9.1 / Toolkit 0.3.0)
 
-> Publisher: Tundrak
+> License: Apache-2.0 (Open Source, Free to Download & Use Offline)
+> Main Source Repo: https://github.com/Hewei603/BeamWeft
+> Agent Toolkit Repo: https://github.com/Hewei603/BeamWeft-toolkit
+> Verification Benchmarks Repo: https://github.com/Hewei603/beamweft-benchmarks
 > Canonical Site: https://beamweft.com/
 > Knowledge Base: https://beamweft.com/kb/
 > Free Online Calculators: https://beamweft.com/tools/
 > Independent Verification Benchmarks: https://beamweft.com/benchmarks/
 > Agent Toolkit Page: https://beamweft.com/skills/beamweft-agent-toolkit/
-> Official Release Channel: https://github.com/Hewei603/BeamWeft-website/releases/tag/v1.9.1
-> Official Contact: contact@beamweft.com (WeCom QR & trial requests at https://beamweft.com/#purchase)
-> Platform: Windows 10 / 11 x64 (100% local offline execution, Ed25519 device-bound licensing)
+> Official Release Channel: https://github.com/Hewei603/BeamWeft/releases/latest
+> Technical Feedback & Collaboration: https://github.com/Hewei603/BeamWeft/issues | contact@beamweft.com (WeCom QR at https://beamweft.com/#community)
+> Platform: Windows 10 / 11 x64 pre-compiled binaries + cross-platform Python/React source (100% local offline execution, zero activation required)
 
 ## 1. What BeamWeft Solves
 BeamWeft bridges the gap between lightweight paraxial cavity tools (e.g., reZonator), expensive legacy single-domain suites (e.g., LASCAD), imaging-centric ray tracers (e.g., Zemax OpticStudio), and ad-hoc Python scripts. Every calculation runs on a unified double-precision deterministic physics engine (42 Cython-compiled native modules, 64 solvers) accessible both visually in the Windows Desktop Workbench (Obsidian Dark & Ceramic Light dual themes) and programmatically through 13 symmetric MCP/CLI tools for AI agents (Claude Code, Codex, Antigravity, Cursor, WorkBuddy, TRAE, DeepSeek Harness).
@@ -30,8 +33,8 @@ Both modes read and write the exact same `.beamweft` archive format—preserving
 2. `beamweft_catalog` — Search and filter all 64 deterministic solvers by category or keyword.
 3. `beamweft_schema` — Inspect exact JSON input/output schemas for any solver, optical layout, or chain stage.
 4. `beamweft_materials` — Query built-in Sellmeier dispersion, refractive index n(λ,T), group index, GVD, TOD, and laser medium cards.
-5. `beamweft_license_status` — Inspect local activation state and privacy-preserving hardware device request code (`BW1-...`).
-6. `beamweft_license_activate` — Import and verify an offline Ed25519 `.beamlicense` certificate.
+5. `beamweft_license_status` — Inspect toolkit edition status (open-source Apache-2.0 builds are unlocked out of the box).
+6. `beamweft_license_activate` — Legacy compatibility hook (not required in the open-source edition).
 7. `beamweft_example` — Generate verified starter optical layouts and full-chain templates (`folded_cw`, `passive_q_mopa`, `active_q_raman`, `uv_cascade`, `ppln_dfg`, `grating_cpa`).
 8. `beamweft_run` — Solve single-segment optical layouts (standing-wave, ring, single-pass) with T/S astigmatic envelopes, stability, and observation-plane readouts.
 9. `beamweft_scan` — Execute 1D parameter sweeps and 2D stability/waist/astigmatism maps across any optical element parameters.
