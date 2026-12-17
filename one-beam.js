@@ -219,8 +219,10 @@ function ensureHudDom() {
   };
   hudItemNodes.forEach((btn, idx) => {
     btn.addEventListener('pointerenter', () => showFormula(idx));
+    btn.addEventListener('mouseenter', () => showFormula(idx));
     btn.addEventListener('focus', () => showFormula(idx));
     btn.addEventListener('pointerleave', hideFormula);
+    btn.addEventListener('mouseleave', hideFormula);
     btn.addEventListener('blur', hideFormula);
   });
 }
