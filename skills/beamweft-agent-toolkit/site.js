@@ -2,21 +2,21 @@
 
 const byId = id => document.getElementById(id);
 const english = {
-  setup: 'Deployment', output: 'Full-chain sample', outputTitle: 'Real Full-Chain Simulation: 1064 → 1176.8 nm KGW Stimulated Raman Laser',
-  license: 'Open Source', title: 'OPEN-SOURCE LASER PHYSICS FOR YOUR AI AGENT.',
-  lead: 'Drop specs, datasheets, spreadsheets and beam images into a folder. Your Agent orchestrates 64 deterministic solvers — across hot cavities, active/passive Q-switching, SHG/THG/OPO/Raman, ultrafast CPA, TMM coatings and 2D Fresnel diffraction — exporting dark/light report-ready schematics, 2D spot heatmaps and editable .beamweft projects. Free & open-source under Apache-2.0.',
-  choose: 'Connect my Agent', seeOutput: 'Inspect 1064→1176.8 nm Raman chain', loading: 'Loading release details…', retry: 'Try again',
+  setup: 'Deployment', output: 'Chain example', outputTitle: 'Multi-Stage Example: Hot Cavity → Nonlinear Conversion → 2D Receiver Spot',
+  license: 'Open Source', title: 'GENERAL-PURPOSE LASER & OPTICAL PHYSICS FOR YOUR AI AGENT.',
+  lead: 'Drop specs, datasheets, spreadsheets and beam images into a folder. Your Agent orchestrates 64 deterministic solvers across arbitrary single-pass optics, resonators & thermal lensing, laser dynamics, general crystal nonlinear optics, ultrafast dispersion, TMM coatings, 2D Fresnel diffraction and measured M² fitting — exporting publication schematics and editable .beamweft projects under Apache-2.0.',
+  choose: 'Connect my Agent', seeOutput: 'Inspect a multi-stage chain example', loading: 'Loading release details…', retry: 'Try again',
   statSolvers: 'Deterministic physics solvers', statTools: 'Symmetric MCP / CLI tools', statPrecision: 'Double-precision analytic accuracy', statOffline: 'Open-source & 100% local offline',
   hudPump: 'Active Q-Switch Cavity · 16.0 W avg', hudRaman: '18 mm Nm-cut · 2f–2f Mode-Match f=42 mm', hudStokes: '1st-Order Stokes · 98.1 µJ (0.1 W seed)', hudSpot: 'Detector w = 620.7 µm · Peak 29.2 kW',
   copyAgent: 'Copy prompt for Agent', copyCommand: 'Copy command', firstRun: 'Run a real mission right after setup',
-  prompt: 'Run a full-chain 1064 nm active Q-switched hot cavity → KGW (901 cm⁻¹) stimulated Raman 1176.8 nm Stokes system with BeamWeft. Inspect axial beam radii and 2D Stokes receiver spot, and export chain_overview.png plus an editable .beamweft project.',
+  prompt: 'Use BeamWeft to design a folded 1064 nm thermal-lensing resonator across f_th = 150–400 mm, inspect T/S stability zones and crystal mode size, and export publication layout/stability figures plus an editable .beamweft project.',
   copyPrompt: 'Copy sample request', licenseTitle: 'Open Source & Community', edition: 'BeamWeft Agent Toolkit',
   includes: 'Free & open-source under Apache-2.0: 64 deterministic laser & optical solvers, 13 MCP/CLI tools, built-in dark/light SVG/PNG visualizer, zero-prescription Skill and .beamweft project export. Unlocked out of the box.',
   system: 'Platform', runtime: 'Execution', local: '100% local offline · No activation', solversLabel: 'License', solversVal: 'Apache-2.0 · Open Source on GitHub', price: 'License',
   wechatCaption: 'Technical discussion, bug reports & academic collaboration', wecomOrg: 'BeamWeft Open-Source Author', wecomScan: 'Scan with WeChat / WeCom', copyEmail: 'Copy email',
   wechatTip: 'All 64 solvers are unlocked for free. Open a GitHub issue/PR, or scan WeCom / email contact@beamweft.com for technical feedback and research collaboration.',
   download: 'Download free installer (.pyz)', repo: 'View source on GitHub', checkout: 'Open GitHub', share: 'Copy toolkit page link',
-  demoBody: 'Solved end-to-end by beamweft_chain: Stage 01 1064 nm active Q-switched hot cavity (16 W avg) → Stage 02 extracavity mode-matching & 18 mm KGW 901 cm⁻¹ stimulated Raman conversion (with phonon heat) → Stage 03 1176.82 nm Stokes collimation & 2D receiver irradiance map.',
+  demoBody: 'Beyond arbitrary single-pass trains, resonators, TMM coatings, 2D diffraction and M² fitting, beamweft_chain also compiles end-to-end multi-stage lasers. Shown here as one example: a 1064 → 1176.8 nm KGW Raman chain (hot Q-switched cavity → mode-matching & Raman stage → collimated 2D receiver spot).',
   scope: 'Generated at 200 DPI by built-in visualizer.py · Zero manual stitching · Editable .beamweft exported', viewFull: 'Open full-res ↗', model: 'Download Raman chain JSON', plot: 'Download full-chain SVG', baseJson: 'Single-stage baseline',
   top: 'Back to top ↑', manualTitle: 'Copy text', manualText: 'Clipboard access was unavailable. Select and copy the text below.', close: 'Close',
 };

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050807">
-  <meta name="description" content="BeamWeft Agent Toolkit 0.3：将 64 项确定性激光物理求解器、13 项 MCP/CLI 工具、热腔/调Q/三倍频/拉曼/超快 CPA/镀膜/衍射多段全链路与出版级光学可视化一键接入 Antigravity、Codex、Claude Code 等任意 AI Agent。">
+  <meta name="description" content="BeamWeft Agent Toolkit 0.3（Apache-2.0 开源）：将 64 项跨物理域确定性激光与光学求解器（高斯光束、谐振腔、热光、动力学、非线性、薄膜镀膜、二维衍射与实验拟合）及 13 项 MCP/CLI 工具一键接入 Antigravity、Codex、Claude Code 等任意 AI Agent。">
   <meta property="og:site_name" content="BeamWeft">
-  <meta property="og:title" content="BeamWeft Agent Toolkit 0.3 · 64 求解器与 13 项 MCP 激光光学仿真 AI 工具箱">
-  <meta property="og:description" content="64 项确定性激光物理求解器 + 13 项 MCP/CLI 工具 + 全链路非线性三维/二维出图，纯本地离线一键接入你的 AI Agent。">
+  <meta property="og:title" content="BeamWeft Agent Toolkit 0.3 · 开源通用激光与光学仿真 AI MCP 物理引擎">
+  <meta property="og:description" content="Apache-2.0 开源免费：64 项通用激光与光学物理求解器 + 13 项 MCP/CLI 工具 + 出版级出图，纯本地离线一键接入你的 AI Agent。">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BeamWeft Agent Toolkit 0.3 · 激光光学仿真 MCP/CLI AI 工具箱">
-  <meta name="twitter:description" content="64 项确定性激光物理求解器 + 13 项 MCP/CLI 工具，适配 Claude Code、Codex、Antigravity、WorkBuddy、TRAE 与 DeepSeek Harness。">
+  <meta name="twitter:title" content="BeamWeft Agent Toolkit 0.3 · 开源通用光学与激光仿真 MCP/CLI 工具箱">
+  <meta name="twitter:description" content="64 项跨物理域确定性光学求解器 + 13 项 MCP/CLI 工具，适配 Claude Code、Codex、Antigravity、WorkBuddy、TRAE 与 DeepSeek Harness。">
   <title>BeamWeft Agent Toolkit · 激光光学仿真 MCP / AI 工具箱</title>
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
@@ -60,11 +60,11 @@
       </div>
       <div class="wrap hero-body">
         <p class="product-name" lang="en"><span class="pulse-dot" aria-hidden="true"></span>BEAMWEFT // AGENT TOOLKIT 0.3</p>
-        <h1 id="title" data-t="title">给你的 AI Agent 装上确定性激光物理引擎</h1>
-        <p class="lead" data-t="lead">把任务书、器件 PDF、库存表和相机光斑图丢进文件夹——宿主 Agent 自主编排 64 项确定性物理求解器，从热腔振荡、主被动调 Q、三倍频/拉曼/OPO、飞秒 CPA、薄膜镀膜到 2D 菲涅耳衍射一次算通，直接交付暗/白双底出版级光路总图、二维光斑热图与可编辑 .beamweft 工程。</p>
+        <h1 id="title" data-t="title">给你的 AI Agent 装上通用激光与光学物理引擎</h1>
+        <p class="lead" data-t="lead">把任意激光或光学任务的说明、器件 PDF、库存表和相机光斑图丢进文件夹——宿主 Agent 自主编排 64 项确定性物理求解器，覆盖单程光路、谐振腔与热透镜、激光动力学、任意晶体非线性转换、超快色散、薄膜镀膜、二维衍射及实测光束拟合，交付暗/白双底出版级图纸与可编辑 .beamweft 工程。</p>
         <div class="actions">
           <a class="button primary" href="#setup"><span data-t="choose">一键接入我的 Agent</span><span aria-hidden="true">↓</span></a>
-          <a class="button ghost" href="#example"><span data-t="seeOutput">查看 1064→1176.8 nm 拉曼全链路实算</span><span aria-hidden="true">↗</span></a>
+          <a class="button ghost" href="#example"><span data-t="seeOutput">查看多级全链路实算示例</span><span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="telemetry-strip">
@@ -80,9 +80,9 @@
     <section class="showcase" id="example" aria-labelledby="example-title">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-kicker" lang="en">FULL-CHAIN MISSION SAMPLE // 3 SECTIONS · 7 NODES · STIMULATED RAMAN 2D FIELD</p>
-          <h2 id="example-title" data-t="outputTitle">真实复杂全链路实算：1064 → 1176.8 nm KGW 受激拉曼激光</h2>
-          <p class="sec-sub" data-t="demoBody">由工具箱 beamweft_chain 一次端到端求解：Stage 01 1064 nm 主动调 Q 热腔（周期均功率 16 W）→ Stage 02 腔外模式匹配与 18 mm KGW 晶体 901 cm⁻¹ 受激拉曼转换（含声子热耗散）→ Stage 03 1176.82 nm Stokes 准直与接收面二维光斑分布。</p>
+          <p class="sec-kicker" lang="en">MULTI-STAGE EXAMPLE // ONE OF 64 GENERAL SOLVERS &amp; SYSTEMCHAIN DEMOS</p>
+          <h2 id="example-title" data-t="outputTitle">复杂多级全链路示例之一：热腔 → 非线性变频 → 二维光斑</h2>
+          <p class="sec-sub" data-t="demoBody">除任意单程光路、谐振腔稳区、薄膜镀膜、二维衍射与 M² 实测拟合外，工具箱的 beamweft_chain 也可串联多级整机。下图以 1064 → 1176.8 nm KGW 拉曼激光为例：Stage 01 主动调 Q 热腔 → Stage 02 腔外模式匹配与晶体受激拉曼转换 → Stage 03 准直与接收面二维光斑。</p>
         </div>
 
         <div class="wavelength-hud" aria-label="全链路通道读数">
@@ -136,7 +136,7 @@
               <p class="requirements" id="requirements"></p>
               <div class="first-run">
                 <h4 data-t="firstRun">接通后，直接向你的 Agent 下达真实任务</h4>
-                <blockquote id="prompt" data-t="prompt">用 BeamWeft 运行一个 1064 nm 主动调 Q 热腔 → KGW（901 cm⁻¹）受激拉曼 1176.8 nm Stokes 激光全链路系统，检查各段光斑半径与接收面二维光斑，导出 chain_overview.png 和可在桌面工作台继续编辑的 .beamweft 工程。</blockquote>
+                <blockquote id="prompt" data-t="prompt">用 BeamWeft 设计一个 1064 nm 折叠式热透镜谐振腔（热焦距 150–400 mm 扫描），检查 T/S 双轴稳定区与晶体处光斑演化，输出双底出版级光路图、稳区图和可在桌面工作台继续微调的 .beamweft 工程。</blockquote>
                 <button type="button" class="text-button" id="prompt-copy" data-t="copyPrompt">复制示例提问</button>
               </div>
             </section>

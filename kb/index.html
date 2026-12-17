@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>激光物理与光学仿真知识库 · BeamWeft Photonics Knowledge Base</title>
-  <meta name="description" content="BeamWeft 激光物理与工程仿真百科（中英双语）：覆盖端泵固体激光热透镜折叠腔、1064→532→355 nm LBO 紫外三倍频走离、KGW 受激拉曼黄光级联、800 nm 飞秒光栅 CPA、物理基准验证与免费在线激光计算器。">
+  <meta name="description" content="BeamWeft 开源通用激光物理与光学仿真百科（中英双语）：涵盖谐振腔与热透镜建模、高斯光束传播与衍射、超快色散管理、非线性频率转换典型算例、独立物理基准与免费在线计算器。">
   <link rel="canonical" href="https://beamweft.com/kb/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BeamWeft 激光物理与光学仿真知识库 (Photonics Encyclopedia)">
-  <meta property="og:description" content="基于 64 项确定性双精度激光物理求解器实算驱动的工程算例库、物理模型笔记与独立精度基准。">
+  <meta property="og:description" content="基于 64 项跨物理域确定性激光与光学求解器实算驱动的工程算例库、物理模型笔记与独立精度基准。">
   <meta property="og:url" content="https://beamweft.com/kb/">
-  <meta property="og:image" content="https://beamweft.com/kb/assets/thg-355-overview-dark.png">
+  <meta property="og:image" content="https://beamweft.com/kb/assets/thermal-cavity-stability-dark.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/kb/kb.css">
   <script type="application/ld+json">
@@ -22,7 +22,7 @@
     "url": "https://beamweft.com/kb/",
     "publisher": {"@type": "Organization", "name": "Tundrak", "url": "https://beamweft.com/"},
     "inLanguage": ["zh-CN", "en"],
-    "description": "确定性固体激光谐振腔、热透镜、紫外三倍频、受激拉曼与飞秒 CPA 全链路实算算例与工程技术百科。"
+    "description": "通用确定性激光与光学系统仿真知识库：覆盖谐振腔与热光效应、高斯光束、超快色散、非线性转换、薄膜镀膜与衍射的实算工程算例。"
   }
   </script>
 </head>
@@ -57,16 +57,9 @@
   </section>
 
   <section aria-labelledby="kb-articles">
-    <h2 id="kb-articles" style="margin:0 0 8px;font-size:21px;">核心全链路工程算例 · Worked Laser Engineering Notes</h2>
-    <p style="margin:0 0 18px;color:var(--muted);font-size:14.5px;">覆盖高功率端泵热腔、非线性紫外三倍频、拉曼黄光级联与飞秒 CPA 四大工业与科研核心场景。</p>
+    <h2 id="kb-articles" style="margin:0 0 8px;font-size:21px;">代表性工程算例 · Representative Worked Examples</h2>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:14.5px;">BeamWeft 是面向任意波长与光路拓扑的通用激光与光学仿真平台；以下 4 篇为跨不同物理域的典型完整工程算例，用于展示端到端建模流程与误差边界。</p>
     <div class="kb-grid">
-      <a class="kb-card" href="/kb/355nm-lbo-thg/">
-        <span class="kb-card-tag">NONLINEAR · UV 355 NM</span>
-        <h3>1064→532→355 nm LBO 紫外三倍频相位匹配、空间走离与二维光斑全链路仿真</h3>
-        <p>完整拆解折叠主动调 Q 1064 nm 热腔 → LBO-I 倍频（532 nm）→ LBO-II 和频（355 nm）的时空耦合、走离角非对称光斑与能量预算，实算输出 709.7 µJ / 105.8 kW 峰值功率。</p>
-        <span class="kb-card-foot">阅读全文与实算图表 →</span>
-      </a>
-
       <a class="kb-card" href="/kb/thermal-lensing-resonator/">
         <span class="kb-card-tag">RESONATOR · THERMAL LENSING</span>
         <h3>高功率端泵固体激光热透镜、像散折叠腔动态热稳区与 M² 收敛计算指南</h3>
@@ -74,18 +67,25 @@
         <span class="kb-card-foot">阅读全文与稳区曲线 →</span>
       </a>
 
-      <a class="kb-card" href="/kb/kgw-raman-yellow-laser/">
-        <span class="kb-card-tag">STIMULATED RAMAN · 1177 / 588 NM</span>
-        <h3>1064→1176.8 nm KGW 受激拉曼转换与 588.4 nm 黄光倍频级联仿真</h3>
-        <p>详解 KGW 晶体 901 cm⁻¹（E∥Nm）受激拉曼增益与稳态/准连续泵浦耗尽、20 mm 晶体聚焦模匹配，以及接续 LBO-I 倍频输出 588.4 nm 黄光时的旁观波色散与高频边界诊断。</p>
-        <span class="kb-card-foot">阅读全文与级联图谱 →</span>
-      </a>
-
       <a class="kb-card" href="/kb/femtosecond-grating-cpa/">
         <span class="kb-card-tag">ULTRAFAST · GRATING CPA</span>
         <h3>800 nm 飞秒光栅 CPA：Treacy 光栅对 GDD/TOD 展宽压缩色散匹配指南</h3>
         <p>从 120 fs 种子脉宽出发，定量推导 100 程啁啾镜展宽（+100,000 fs²）→ 钛宝石（sapphire_e）Frantz–Nodvik 放大 → 1200 line/mm 光栅压缩回 121 fs / 23.39 kW 峰值的全过程。</p>
         <span class="kb-card-foot">阅读全文与色散公式 →</span>
+      </a>
+
+      <a class="kb-card" href="/kb/kgw-raman-yellow-laser/">
+        <span class="kb-card-tag">STIMULATED RAMAN · NONLINEAR</span>
+        <h3>1064→1176.8 nm KGW 受激拉曼转换与 588.4 nm 黄光倍频级联仿真</h3>
+        <p>详解 KGW 晶体 901 cm⁻¹（E∥Nm）受激拉曼增益与稳态/准连续泵浦耗尽、20 mm 晶体聚焦模匹配，以及接续 LBO-I 倍频输出 588.4 nm 黄光时的旁观波色散与高频边界诊断。</p>
+        <span class="kb-card-foot">阅读全文与级联图谱 →</span>
+      </a>
+
+      <a class="kb-card" href="/kb/355nm-lbo-thg/">
+        <span class="kb-card-tag">NONLINEAR · UV THG EXAMPLE</span>
+        <h3>1064→532→355 nm LBO 紫外三倍频相位匹配、空间走离与二维光斑全链路仿真</h3>
+        <p>作为非线性级联应用示例之一，完整拆解折叠主动调 Q 1064 nm 热腔 → LBO-I 倍频（532 nm）→ LBO-II 和频（355 nm）的时空耦合、走离角非对称光斑与能量预算。</p>
+        <span class="kb-card-foot">阅读全文与实算图表 →</span>
       </a>
     </div>
   </section>

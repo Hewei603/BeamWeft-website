@@ -56,7 +56,7 @@ const caption = document.querySelector('[data-caption]');
 const full = document.querySelector('[data-enlarge]');
 const dialog = document.querySelector('.lightbox');
 const expandedVideo = dialog.querySelector('[data-light-video]');
-let active = views.raman;
+let active = views.thermal;
 
 function syncWorkVideo() {
   if (!video) return;
