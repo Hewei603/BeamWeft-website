@@ -151,3 +151,32 @@ if (qrDialog && qrTrigger) {
   });
 }
 
+const topHeader = document.querySelector('.top');
+const menuToggle = document.querySelector('[data-menu-toggle]');
+const primaryNav = document.getElementById('primary-nav');
+if (topHeader && menuToggle && primaryNav) {
+  const setMenuOpen = open => {
+    topHeader.toggleAttribute('data-nav-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? '关闭导航菜单' : '展开导航菜单');
+    const useEl = menuToggle.querySelector('use');
+    if (useEl) useEl.setAttribute('href', open ? '#close-icon' : '#menu-icon');
+  };
+  menuToggle.addEventListener('click', () => setMenuOpen(!topHeader.hasAttribute('data-nav-open')));
+  primaryNav.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && topHeader.hasAttribute('data-nav-open')) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (topHeader.hasAttribute('data-nav-open') && !topHeader.contains(event.target)) setMenuOpen(false);
+  });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', event => {
+    if (event.matches) setMenuOpen(false);
+  });
+}
+
