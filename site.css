@@ -46,8 +46,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .nav-shell nav a,.footer-inner nav a{font-size:14px;font-weight:560;letter-spacing:.025em;color:#c9cec5;white-space:nowrap}
 .nav-shell nav a:hover,.footer-inner nav a:hover,.text-link:hover,.explore-link:hover{color:var(--acid)}
 .nav-actions{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
-.motion-control,.menu-toggle{height:33px;background:none;border:1px solid var(--hair);display:inline-flex;gap:8px;align-items:center;padding:0 12px;color:#b8c0b3;font-size:12px;letter-spacing:.07em;white-space:nowrap}
-.motion-control:hover,.menu-toggle:hover{color:var(--text);border-color:#74816e}
+.motion-control,.menu-toggle,.lang-control{height:33px;background:none;border:1px solid var(--hair);display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:0 12px;color:#b8c0b3;font-size:12px;letter-spacing:.07em;white-space:nowrap;transition:color .16s,border-color .16s}
+.lang-control{min-width:44px;padding:0 10px;font:600 11.5px/1 var(--mono);letter-spacing:.09em;color:#d6e3d0}
+.motion-control:hover,.menu-toggle:hover,.lang-control:hover{color:var(--acid);border-color:#74816e}
 .motion-control .icon,.menu-toggle .icon{width:13px;height:13px}
 .menu-toggle{display:none}
 .eyebrow,.section-label,.product-meta,.image-type{display:flex;align-items:center;gap:11px}
@@ -206,6 +207,8 @@ footer{background:#090e0b;border-top:1px solid #30372f}
   .nav-shell .wordmark{font-size:20px;letter-spacing:-1px;gap:6px}
   .nav-shell .wordmark svg{width:30px;height:27px}
   .nav-shell .wordmark-icon{width:28px;height:28px;border-radius:6px}
+  .nav-actions{gap:6px}
+  .lang-control{min-width:38px;padding:0 8px;font-size:11px}
   .motion-control{padding:0 9px}
   .motion-control span{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
   .menu-toggle{padding:0 10px}

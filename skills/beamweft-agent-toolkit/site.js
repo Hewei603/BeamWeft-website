@@ -22,7 +22,16 @@ const english = {
 };
 const labels = [...document.querySelectorAll('[data-t]')].map(node => [node, node.textContent]);
 const url = new URL(window.location.href);
-let language = url.searchParams.get('lang') === 'en' ? 'en' : 'zh';
+const LANG_KEY = 'beamweft-lang';
+let language = (() => {
+  const q = url.searchParams.get('lang');
+  if (q === 'en' || q === 'zh') return q;
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'en' || saved === 'zh') return saved;
+  } catch {}
+  return (navigator.language || 'zh-CN').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+})();
 let release;
 let selected;
 let statusTimer;
@@ -233,6 +242,7 @@ byId('share').onclick = () => copy(shareableProductUrl());
 byId('email-copy').onclick = () => copy('contact@beamweft.com');
 byId('language').onclick = () => {
   language = language === 'zh' ? 'en' : 'zh';
+  try { localStorage.setItem(LANG_KEY, language); } catch {}
   updateUrl('lang', language);
   setLanguage();
 };

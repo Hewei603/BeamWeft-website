@@ -1,4 +1,5 @@
 import {crystalMode, traceCrystal, reductionOffset} from './crystal-cavity.js';
+import {t} from './i18n.js';
 export {cavityMode, traceCavity} from './crystal-cavity.js';
 
 const presets = {
@@ -9,7 +10,12 @@ const presets = {
 };
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const limits = {length:[40,500], r1:[60,500], r2:[60,500]};
-const stateLabels = {stable:'稳定腔', confocal:'共焦简并', boundary:'稳定边界', unstable:'非稳腔'};
+const stateLabel = s => ({
+  stable: t('稳定腔', 'Stable Cavity'),
+  confocal: t('共焦简并', 'Confocal Degenerate'),
+  boundary: t('稳定边界', 'Stability Boundary'),
+  unstable: t('非稳腔', 'Unstable Cavity'),
+})[s] || s;
 const mono = n => Number.isFinite(n) ? n.toFixed(1) : '—';
 const poly = points => points.map(pair => pair.map(v => v.toFixed(2)).join(',')).join(' ');
 function niceScale(value) {
@@ -113,7 +119,7 @@ export function plotEnvelope(svg, model, view, uid, width, rays) {
       <path class="cr-mirror-plane" data-physical-mirror="${name}" d="${physical}"/>
       <text class="cr-mirror-label" x="${vertex}" y="15" text-anchor="${anchor}">${compact ? name : name+' · '+label}</text>`);
   }
-  content.push(`<text class="cr-radial-unit" x="${left}" y="${top-3}">径向位置 / µm</text>`);
+  content.push(`<text class="cr-radial-unit" x="${left}" y="${top-3}">${t('径向位置 / µm', 'Radial position / µm')}</text>`);
   if (view === 'mode') content.push(`<g data-cursor><line class="cr-probe" y1="${top}" y2="${bottom}"/><circle r="3.6" class="cr-point"/></g>`);
   else content.push(`<g clip-path="url(#${uid}-glass)" aria-hidden="true">
     <g data-flight><line class="cr-flight-tail"/><circle class="cr-flight-glow" r="7"/><circle class="cr-flight-core" r="2.3"/></g>
@@ -201,26 +207,26 @@ export function mountInstrument(root) {
   root.dataset.instrumentReady = 'true';
   const uid = 'cavity-' + ++sequence;
   const slider = (key,label,symbol) => `<div class="cr-control">
-    <div><label for="${uid}-${key}">${label} <b>${symbol}</b></label><output data-read="${key}" for="${uid}-${key}"></output></div>
+    <div><label for="${uid}-${key}"><span data-cr-label="${key}">${label}</span> <b>${symbol}</b></label><output data-read="${key}" for="${uid}-${key}"></output></div>
     <input id="${uid}-${key}" data-param="${key}" type="range" min="${limits[key][0]}" max="${limits[key][1]}" step="1" value="${presets.standard[key]}"></div>`;
   root.innerHTML = `<div class="cr">
     <div class="cr-panels"><section class="cr-scope" aria-label="腔内传播">
       <div class="cr-panel-head"><div class="cr-status" role="status"></div><div class="cr-switch" role="group" aria-label="传播图显示">
         <button type="button" data-view-mode="mode">腔模</button><button type="button" data-view-mode="ray">往返光线</button></div></div>
-      <div class="cr-plot-labels"><span>镜面剖面 · 参考直径 40 mm<br>轴向放大 6 倍</span><span data-curve-label></span></div>
+      <div class="cr-plot-labels"><span data-cr-mirror-note>镜面剖面 · 参考直径 40 mm<br>轴向放大 6 倍</span><span data-curve-label></span></div>
       <svg class="cr-plot" role="slider" tabindex="0" aria-label="沿光轴移动测量探针" aria-orientation="horizontal" aria-valuemin="0"></svg>
       <div class="cr-plot-foot"><output data-probe aria-live="off"></output><span>z / mm</span></div>
       <div class="cr-transport" data-transport hidden><div class="cr-transport-line"><span data-flight-progress></span></div><div class="cr-transport-row">
         <button type="button" data-play>播放往返</button><button type="button" data-step>逐次反射</button><output data-flight-read aria-live="off"></output>
       </div></div>
-      <dl class="cr-readings"><div><dt>束腰半径</dt><dd data-result="waist"></dd></div><div><dt>束腰 z（M1 = 0）</dt><dd data-result="waistZ"></dd></div><div><dt>M1 光斑半径</dt><dd data-result="w1"></dd></div><div><dt>M2 光斑半径</dt><dd data-result="w2"></dd></div></dl>
+      <dl class="cr-readings"><div><dt data-cr-dt="waist">束腰半径</dt><dd data-result="waist"></dd></div><div><dt data-cr-dt="waistZ">束腰 z（M1 = 0）</dt><dd data-result="waistZ"></dd></div><div><dt data-cr-dt="w1">M1 光斑半径</dt><dd data-result="w1"></dd></div><div><dt data-cr-dt="w2">M2 光斑半径</dt><dd data-result="w2"></dd></div></dl>
     </section><section class="cr-atlas" aria-label="腔长和曲率扫描">
-      <div class="cr-panel-head"><h4>腔稳定图</h4><span class="cr-island-key"><i></i>稳定区</span></div>
+      <div class="cr-panel-head"><h4 data-cr-atlas-title>腔稳定图</h4><span class="cr-island-key"><i></i><span data-cr-stable-key>稳定区</span></span></div>
       <div class="cr-map-unit">R₂ / mm</div><svg class="cr-map" viewBox="0 0 318 191" preserveAspectRatio="xMidYMid meet" tabindex="0" role="group" aria-label="二维稳定图，左右键调整腔长，上下键调整第二面镜曲率，按住 Shift 每次调整 10 毫米"></svg>
       <p class="cr-map-tip">拖动十字点，同时调整腔长和 M2 曲率。</p></section></div>
     <div class="cr-controls">${slider('length','腔长','L')}${slider('r1','M1 曲率','R₁')}${slider('r2','M2 曲率','R₂')}</div>
     <div class="cr-report"><label class="cr-preset"><select aria-label="选择谐振腔预设"><option value="standard">双凹基准腔</option><option value="plano">平凹腔</option><option value="confocal">对称共焦腔</option><option value="unstable">非稳腔</option><option value="custom" disabled>自定义</option></select></label>
-      ${['r1','r2'].map((key,i) => `<label class="cr-face">M${i+1} 镜面 <select data-face="${key}"><option value="1">凹面</option><option value="0">平面</option><option value="-1">凸面</option></select></label>`).join('')}<p data-diagnosis></p></div>
+      ${['r1','r2'].map((key,i) => `<label class="cr-face"><span data-cr-face="${key}">M${i+1} 镜面</span> <select data-face="${key}"><option value="1">凹面</option><option value="0">平面</option><option value="-1">凸面</option></select></label>`).join('')}<p data-diagnosis></p></div>
   </div>`;
   const get = sel => root.querySelector(sel);
   const sliders = Object.fromEntries(Array.from(root.querySelectorAll('[data-param]'), field => [field.dataset.param, field]));
@@ -270,9 +276,10 @@ export function mountInstrument(root) {
     marks.m1.classList.toggle('cr-hit',Boolean(showImpact && hit%2===0));
     marks.m2.classList.toggle('cr-hit',Boolean(showImpact && hit%2===1));
     flightProgress.style.transform = 'scaleX(' + phase/rays.length + ')';
-    const text = phase === 0 ? '起点 M1' : phase === rays.length ? '第 6 次往返完成 · M1'
-      : `往返 ${Math.floor(i/2)+1} / 6 · ${elapsed === 0 ? (i%2 === 0 ? '到达 M1' : '到达 M2') : (i%2 === 0 ? '前往 M2' : '返回 M1')}`;
-    const reading = inFrame ? text : text + ' · 视场外';
+    const text = phase === 0 ? t('起点 M1', 'Start M1') : phase === rays.length ? t('第 6 次往返完成 · M1', '6 round trips complete · M1')
+      : t(`往返 ${Math.floor(i/2)+1} / 6 · ${elapsed === 0 ? (i%2 === 0 ? '到达 M1' : '到达 M2') : (i%2 === 0 ? '前往 M2' : '返回 M1')}`,
+          `Pass ${Math.floor(i/2)+1} / 6 · ${elapsed === 0 ? (i%2 === 0 ? 'at M1' : 'at M2') : (i%2 === 0 ? 'to M2' : 'to M1')}`);
+    const reading = inFrame ? text : text + t(' · 视场外', ' · out of view');
     if (flightRead.textContent !== reading) flightRead.textContent = reading;
   }
   function syncFlight() {
@@ -280,8 +287,8 @@ export function mountInstrument(root) {
     frame=0; lastTime=undefined;
     if (view !== 'ray') return;
     play.disabled = !canAnimate();
-    play.textContent = play.disabled ? '已减少动效' : playing ? '暂停' : phase === rays.length ? '重播往返' : '播放往返';
-    stepButton.textContent = phase === rays.length ? '回到起点' : '逐次反射';
+    play.textContent = play.disabled ? t('已减少动效', 'Motion reduced') : playing ? t('暂停', 'Pause') : phase === rays.length ? t('重播往返', 'Replay') : t('播放往返', 'Play');
+    stepButton.textContent = phase === rays.length ? t('回到起点', 'Reset') : t('逐次反射', 'Step');
     showFlight();
     if (!playing || !canAnimate() || !visible || document.hidden || !window.requestAnimationFrame) return;
     const advance = time => {
@@ -306,9 +313,39 @@ export function mountInstrument(root) {
   reduced?.addEventListener('change',syncFlight);
   window.addEventListener('beamweft:motion',e => { motionAllowed=e.detail?.enabled !== false; syncFlight(); });
 
+  function syncStaticLabels() {
+    get('[data-view-mode=mode]').textContent = t('腔模', 'Cavity Mode');
+    get('[data-view-mode=ray]').textContent = t('往返光线', 'Ray Trace');
+    get('[data-cr-mirror-note]').innerHTML = t('镜面剖面 · 参考直径 40 mm<br>轴向放大 6 倍', 'Mirror profile · 40 mm ref Ø<br>6× axial exaggeration');
+    get('[data-cr-dt=waist]').textContent = t('束腰半径', 'Waist radius');
+    get('[data-cr-dt=waistZ]').textContent = t('束腰 z（M1 = 0）', 'Waist z (M1 = 0)');
+    get('[data-cr-dt=w1]').textContent = t('M1 光斑半径', 'M1 spot radius');
+    get('[data-cr-dt=w2]').textContent = t('M2 光斑半径', 'M2 spot radius');
+    get('[data-cr-atlas-title]').textContent = t('腔稳定图', 'Stability Map');
+    get('[data-cr-stable-key]').textContent = t('稳定区', 'Stable zone');
+    get('[data-cr-label=length]').textContent = t('腔长', 'Length');
+    get('[data-cr-label=r1]').textContent = t('M1 曲率', 'M1 ROC');
+    get('[data-cr-label=r2]').textContent = t('M2 曲率', 'M2 ROC');
+    get('[data-cr-face=r1]').textContent = t('M1 镜面', 'M1 mirror');
+    get('[data-cr-face=r2]').textContent = t('M2 镜面', 'M2 mirror');
+    const pNames = {
+      standard: t('双凹基准腔', 'Biconcave'),
+      plano: t('平凹腔', 'Plano-Concave'),
+      confocal: t('对称共焦腔', 'Confocal'),
+      unstable: t('非稳腔', 'Unstable'),
+      custom: t('自定义', 'Custom'),
+    };
+    for (const opt of preset.options) if (pNames[opt.value]) opt.textContent = pNames[opt.value];
+    for (const sel of Object.values(faces)) {
+      sel.options[0].textContent = t('凹面', 'Concave');
+      sel.options[1].textContent = t('平面', 'Flat');
+      sel.options[2].textContent = t('凸面', 'Convex');
+    }
+  }
+
   function updateProbe() {
     if (view !== 'mode') {
-      probe.textContent = `往返慢放 · ${(1000/model.fsrMHz).toFixed(2)} ns / 往返`;
+      probe.textContent = t(`往返慢放 · ${(1000/model.fsrMHz).toFixed(2)} ns / 往返`, `Slow-mo trace · ${(1000/model.fsrMHz).toFixed(2)} ns / round trip`);
       return;
     }
     const z = model.length * fraction, w = model.radiusAt(z) * 1000;
@@ -318,9 +355,9 @@ export function mountInstrument(root) {
     cursor.querySelector('line').setAttribute('x2', x);
     cursor.querySelector('circle').setAttribute('cx', x);
     cursor.querySelector('circle').setAttribute('cy', layout.y(w));
-    probe.textContent = `探针 z ${mono(z)} mm · w ${mono(w)} µm`;
+    probe.textContent = t(`探针 z ${mono(z)} mm · w ${mono(w)} µm`, `Probe z ${mono(z)} mm · w ${mono(w)} µm`);
     plot.setAttribute('aria-valuenow', z.toFixed(1));
-    plot.setAttribute('aria-valuetext', `距 M1 ${mono(z)} 毫米，半径 ${mono(w)} 微米`);
+    plot.setAttribute('aria-valuetext', t(`距 M1 ${mono(z)} 毫米，半径 ${mono(w)} 微米`, `${mono(z)} mm from M1, spot radius ${mono(w)} µm`));
   }
   function draw() {
     lastWidth = Math.max(215, Math.round(plot.getBoundingClientRect().width || 580));
@@ -335,18 +372,20 @@ export function mountInstrument(root) {
     syncFlight();
   }
   function update() {
+    syncStaticLabels();
     const length = sliders.length.valueAsNumber, r1 = signedRadius('r1'), r2 = signedRadius('r2');
     model = crystalMode(length,r1,r2);
     const plane2 = r2 === Infinity;
-    map.setAttribute('aria-label', plane2 ? `M2 平面镜的稳定图，腔长 ${length} 毫米，左右键调腔长。` :
-      `二维稳定图，腔长 ${length} 毫米，M2 曲率半径 ${r2} 毫米。左右键调腔长，上下键移动曲率工作点，配合 Shift 以十毫米步进。`);
-    get('.cr-map-unit').textContent = plane2 ? 'M2 平面 · R₂ = ∞' : 'R₂ / mm';
-    get('.cr-map-tip').textContent = plane2 ? 'M2 为平面镜。左右移动工作点调整腔长。' : '拖动十字点，同时调整腔长和 M2 曲率半径。';
+    map.setAttribute('aria-label', plane2 ? t(`M2 平面镜的稳定图，腔长 ${length} 毫米，左右键调腔长。`, `Flat M2 stability map, cavity length ${length} mm.`) :
+      t(`二维稳定图，腔长 ${length} 毫米，M2 曲率半径 ${r2} 毫米。左右键调腔长，上下键移动曲率工作点，配合 Shift 以十毫米步进。`,
+        `2D stability map, cavity length ${length} mm, M2 radius ${r2} mm. Use arrow keys to tune.`));
+    get('.cr-map-unit').textContent = plane2 ? t('M2 平面 · R₂ = ∞', 'Flat M2 · R₂ = ∞') : 'R₂ / mm';
+    get('.cr-map-tip').textContent = plane2 ? t('M2 为平面镜。左右移动工作点调整腔长。', 'M2 is flat. Drag horizontally to adjust cavity length.') : t('拖动十字点，同时调整腔长和 M2 曲率半径。', 'Drag crosshair to tune cavity length L and M2 curvature.');
     const hasMode = Boolean(model.radiusAt);
     view = hasMode ? preferred : 'ray';
     rays = view === 'ray' ? traceCrystal(length,r1,r2) : [];
     root.querySelector('.cr').dataset.state = model.state;
-    stateNode.textContent = stateLabels[model.state];
+    stateNode.textContent = stateLabel(model.state);
     sliders.r1.disabled = r1 === Infinity;
     sliders.r2.disabled = plane2;
     for (const [key, field] of Object.entries(sliders)) {
@@ -361,10 +400,10 @@ export function mountInstrument(root) {
       button.setAttribute('aria-pressed', String(button.dataset.viewMode === view));
     }
     preset.value = Object.entries(presets).find(([,v]) => v.length === length && v.r1 === r1 && v.r2 === r2)?.[0] || 'custom';
-    get('[data-curve-label]').textContent = view === 'mode' ? 'TEM₀₀ · 1/e² 包络' : '近轴示踪 · 固定视场';
+    get('[data-curve-label]').textContent = view === 'mode' ? t('TEM₀₀ · 1/e² 包络', 'TEM₀₀ · 1/e² envelope') : t('近轴示踪 · 固定视场', 'Paraxial rays · fixed view');
     plot.setAttribute('role',view === 'mode' ? 'slider' : 'img');
     plot.setAttribute('tabindex',view === 'mode' ? '0' : '-1');
-    plot.setAttribute('aria-label',view === 'mode' ? '沿光轴移动测量探针，使用左右方向键' : '一条示踪光线在两面腔镜间往返六次的轨迹');
+    plot.setAttribute('aria-label',view === 'mode' ? t('沿光轴移动测量探针，使用左右方向键', 'Slide probe along optical axis with left/right arrow keys') : t('一条示踪光线在两面腔镜间往返六次的轨迹', 'Six round trips of a paraxial ray inside the cavity'));
     for (const name of ['aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext','aria-orientation']) plot.removeAttribute(name);
     if (view === 'mode') {
       plot.setAttribute('aria-valuemin','0'); plot.setAttribute('aria-valuemax',length); plot.setAttribute('aria-orientation','horizontal');
@@ -376,9 +415,9 @@ export function mountInstrument(root) {
     result('w1',hasMode ? model.radiusAt(0)*1000 : undefined,'µm'); result('w2',hasMode ? model.radiusAt(length)*1000 : undefined,'µm');
     const hasStableRegion = plotAtlas(map,model,uid);
     let message = '';
-    if (!hasMode) message = '拖回绿色区域可查看腔模。';
-    if (!hasStableRegion) message = '当前镜型没有稳定区，可将一面镜改为凹面。';
-    if (hasMode && (model.waistZ < 0 || model.waistZ > length)) message = '束腰位于腔外延长线上。';
+    if (!hasMode) message = t('拖回绿色区域可查看腔模。', 'Drag back into the green stability zone to inspect the cavity mode.');
+    if (!hasStableRegion) message = t('当前镜型没有稳定区，可将一面镜改为凹面。', 'No stable zone exists for these mirror types; switch one mirror to concave.');
+    if (hasMode && (model.waistZ < 0 || model.waistZ > length)) message = t('束腰位于腔外延长线上。', 'Virtual beam waist lies outside the physical cavity.');
     note.textContent = message;
     note.hidden = !message;
     draw();
@@ -396,7 +435,8 @@ export function mountInstrument(root) {
   function moveMap(l,r) {
     sliders.length.value = clamp(Math.round(l),...limits.length);
     if (Number(faces.r2.value)) sliders.r2.value = clamp(Math.round(r),...limits.r2);
-    update();
+    window.addEventListener('beamweft:lang', update);
+  update();
   }
   function place(event) {
     const box = map.getBoundingClientRect();
@@ -434,6 +474,7 @@ export function mountInstrument(root) {
     if (next === undefined) return;
     e.preventDefault(); fraction = clamp(next,0,1); updateProbe();
   });
+  window.addEventListener('beamweft:lang', update);
   update();
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(([entry]) => {
     if (Math.max(215,Math.round(entry.contentRect.width)) !== lastWidth) draw();

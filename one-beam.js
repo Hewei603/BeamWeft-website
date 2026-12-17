@@ -10,6 +10,8 @@
  *   6. Respects prefers-reduced-motion, header pause toggle, and off-screen GPU sleep
  */
 
+import { t } from './i18n.js';
+
 const root = document.querySelector('[data-beam-universe]');
 const stageHost = document.querySelector('[data-one-beam-stage]');
 const hudEl = document.querySelector('[data-beam-hud]');
@@ -24,12 +26,12 @@ const shouldRun = () => !reduceQuery.matches && document.documentElement.dataset
 const isCompact = () => compactQuery.matches;
 
 const CHAPTER_LABELS = [
-  { code: '00', name: 'COHERENT IGNITION · 相干光束' },
-  { code: '01', name: 'PARAXIAL ABCD · 高斯包络' },
-  { code: '02', name: 'THERMAL CAVITY · 热腔本征模' },
-  { code: '03', name: 'NONLINEAR MIXING · 频率转换' },
-  { code: '04', name: 'ULTRAFAST CPA · 色散脉冲压缩' },
-  { code: '05', name: 'WAVE DIFFRACTION · 二维艾里衍射' },
+  { code: '00', zh: 'COHERENT IGNITION · 相干光束', en: 'COHERENT IGNITION · TEM₀₀ BEAM' },
+  { code: '01', zh: 'PARAXIAL ABCD · 高斯包络', en: 'PARAXIAL ABCD · CAUSTIC ENVELOPE' },
+  { code: '02', zh: 'THERMAL CAVITY · 热腔本征模', en: 'THERMAL CAVITY · EIGENMODE' },
+  { code: '03', zh: 'NONLINEAR MIXING · 频率转换', en: 'NONLINEAR MIXING · PHASE MATCHING' },
+  { code: '04', zh: 'ULTRAFAST CPA · 色散脉冲压缩', en: 'ULTRAFAST CPA · GRATING COMPRESSOR' },
+  { code: '05', zh: 'WAVE DIFFRACTION · 二维艾里衍射', en: 'WAVE DIFFRACTION · 2D AIRY DISK' },
 ];
 
 /** Pure Web Audio API restrained optical synth (default OFF; zero external audio assets). */
@@ -128,13 +130,15 @@ function createOpticalAudio() {
 
 const audio = createOpticalAudio();
 
+let syncAudioBtn = null;
 if (audioBtn) {
   audioBtn.hidden = false;
-  const syncAudioBtn = () => {
+  syncAudioBtn = () => {
     const on = audio.enabled;
     audioBtn.setAttribute('aria-pressed', String(on));
     const label = audioBtn.querySelector('span');
-    if (label) label.textContent = on ? '声景开' : '声景';
+    if (label) label.textContent = on ? t('声景开', 'Sound On') : t('声景', 'Sound');
+    audioBtn.title = t('开启或关闭光学合成声景（默认关闭）', 'Toggle ambient optical audio synth (off by default)');
     const useEl = audioBtn.querySelector('use');
     if (useEl) useEl.setAttribute('href', on ? '#sound-on-icon' : '#sound-off-icon');
   };
@@ -151,45 +155,46 @@ function buildHudCells(snapshot) {
   const { chapter, lens, cavity, nonlinear, cpa } = snapshot;
   if (chapter <= 1) {
     return [
-      { key: 'λ', val: '532.0 nm', formula: 'TEM₀₀ 基模相干光波长' },
-      { key: 'z_lens', val: `${lens.zLensMm.toFixed(0)} mm`, formula: `薄透镜轴向坐标（焦距 f = ${lens.focalMm.toFixed(0)} mm）` },
-      { key: 'w₀′', val: `${(lens.w0OutMm * 1000).toFixed(1)} µm`, formula: '1/q′ = 1/q − 1/f · 聚焦后精确束腰半径' },
-      { key: 'z_R′', val: `${lens.zROutMm.toFixed(1)} mm`, formula: 'z_R′ = π w₀′² / λ · 聚焦瑞利长度' },
+      { key: 'λ', val: '532.0 nm', formula: t('TEM₀₀ 基模相干光波长', 'TEM₀₀ fundamental coherent wavelength') },
+      { key: 'z_lens', val: `${lens.zLensMm.toFixed(0)} mm`, formula: t(`薄透镜轴向坐标（焦距 f = ${lens.focalMm.toFixed(0)} mm）`, `Thin-lens axial position (focal length f = ${lens.focalMm.toFixed(0)} mm)`) },
+      { key: 'w₀′', val: `${(lens.w0OutMm * 1000).toFixed(1)} µm`, formula: t('1/q′ = 1/q − 1/f · 聚焦后精确束腰半径', '1/q′ = 1/q − 1/f · Focused beam waist radius') },
+      { key: 'z_R′', val: `${lens.zROutMm.toFixed(1)} mm`, formula: t('z_R′ = π w₀′² / λ · 聚焦瑞利长度', 'z_R′ = π w₀′² / λ · Focused Rayleigh range') },
     ];
   }
   if (chapter === 2) {
     return [
-      { key: 'f_th', val: `${cavity.fThermalMm.toFixed(0)} mm`, formula: '动态热透镜焦距（光热闭环固定点）' },
-      { key: 'g₁g₂', val: cavity.g1g2.toFixed(3), formula: '0 < g₁g₂ < 1 · 谐振腔几何稳定判据' },
-      { key: '|m|', val: Math.abs(cavity.m).toFixed(3), formula: 'm = (A + D) / 2 · 往返 ABCD 矩阵半迹' },
-      { key: 'w_c', val: `${cavity.wCrystalUm.toFixed(0)} µm`, formula: '激光晶体处自洽基模光斑半径' },
+      { key: 'f_th', val: `${cavity.fThermalMm.toFixed(0)} mm`, formula: t('动态热透镜焦距（光热闭环固定点）', 'Dynamic thermal lens focal length (self-consistent fixed point)') },
+      { key: 'g₁g₂', val: cavity.g1g2.toFixed(3), formula: t('0 < g₁g₂ < 1 · 谐振腔几何稳定判据', '0 < g₁g₂ < 1 · Resonator stability criterion') },
+      { key: '|m|', val: Math.abs(cavity.m).toFixed(3), formula: t('m = (A + D) / 2 · 往返 ABCD 矩阵半迹', 'm = (A + D) / 2 · Round-trip ABCD half-trace') },
+      { key: 'w_c', val: `${cavity.wCrystalUm.toFixed(0)} µm`, formula: t('激光晶体处自洽基模光斑半径', 'Self-consistent TEM₀₀ spot radius inside gain crystal') },
     ];
   }
   if (chapter === 3) {
     return [
-      { key: 'λ_out', val: `${nonlinear.lambdaOutNm.toFixed(1)} nm`, formula: '1/λ₃ = 1/λ₁ + 1/λ₂ · 非线性混频输出波长' },
-      { key: 'η', val: `${(nonlinear.efficiency * 100).toFixed(1)} %`, formula: 'η ∝ sinc²(Δk·L / 2) · 相位匹配转换效率' },
-      { key: 'ρ', val: `${nonlinear.walkoffMrad.toFixed(1)} mrad`, formula: '双折射晶体坡印亭矢量走离角' },
-      { key: 'Δx', val: `${nonlinear.walkoffShiftUm.toFixed(0)} µm`, formula: 'Δx = ρ·L · 晶体出射端空间走离偏移' },
+      { key: 'λ_out', val: `${nonlinear.lambdaOutNm.toFixed(1)} nm`, formula: t('1/λ₃ = 1/λ₁ + 1/λ₂ · 非线性混频输出波长', '1/λ₃ = 1/λ₁ + 1/λ₂ · Sum-frequency / THG output wavelength') },
+      { key: 'η', val: `${(nonlinear.efficiency * 100).toFixed(1)} %`, formula: t('η ∝ sinc²(Δk·L / 2) · 相位匹配转换效率', 'η ∝ sinc²(Δk·L / 2) · Phase-matched conversion efficiency') },
+      { key: 'ρ', val: `${nonlinear.walkoffMrad.toFixed(1)} mrad`, formula: t('双折射晶体坡印亭矢量走离角', 'Birefringent Poynting-vector spatial walk-off angle') },
+      { key: 'Δx', val: `${nonlinear.walkoffShiftUm.toFixed(0)} µm`, formula: t('Δx = ρ·L · 晶体出射端空间走离偏移', 'Δx = ρ·L · Transverse walk-off shift at crystal exit') },
     ];
   }
   if (chapter === 4) {
     return [
-      { key: 'λ₀', val: '800.0 nm', formula: '宽带超快飞秒脉冲中心波长' },
+      { key: 'λ₀', val: '800.0 nm', formula: t('宽带超快飞秒脉冲中心波长', 'Broadband ultrafast center wavelength') },
       { key: 'τ', val: `${cpa.tauFs.toFixed(0)} fs`, formula: 'τ = τ₀ √(1 + [4 ln 2 · GDD / τ₀²]²)' },
-      { key: 'GDD', val: `${cpa.netGddFs2 >= 0 ? '+' : ''}${(cpa.netGddFs2 / 1000).toFixed(1)}k fs²`, formula: '平行光栅对净群延迟色散' },
-      { key: 'P_pk', val: `${cpa.peakPowerMw.toFixed(1)} MW`, formula: 'P_peak ≈ 0.94 · E_p / τ · 压缩峰值功率' },
+      { key: 'GDD', val: `${cpa.netGddFs2 >= 0 ? '+' : ''}${(cpa.netGddFs2 / 1000).toFixed(1)}k fs²`, formula: t('平行光栅对净群延迟色散', 'Net group-delay dispersion across Treacy grating pair') },
+      { key: 'P_pk', val: `${cpa.peakPowerMw.toFixed(1)} MW`, formula: t('P_peak ≈ 0.94 · E_p / τ · 压缩峰值功率', 'P_peak ≈ 0.94 · E_p / τ · Compressed peak power') },
     ];
   }
   return [
-    { key: 'Airy', val: '1.22 λ/D', formula: 'θ₁ = 1.22 λ / D · 圆孔夫琅禾费第一暗环' },
-    { key: 'I(r)', val: '[2J₁(x)/x]²', formula: '圆孔二维衍射光强精确贝塞尔解析分布' },
-    { key: 'x₁', val: '3.8317', formula: '一阶贝塞尔函数 J₁(x) = 0 首个非零根' },
-    { key: 'FFT', val: '2D 标量衍射', formula: '角谱 / 菲涅耳传递函数自由空间演化' },
+    { key: 'Airy', val: '1.22 λ/D', formula: t('θ₁ = 1.22 λ / D · 圆孔夫琅禾费第一暗环', 'θ₁ = 1.22 λ / D · Circular-aperture first Airy dark ring') },
+    { key: 'I(r)', val: '[2J₁(x)/x]²', formula: t('圆孔二维衍射光强精确贝塞尔解析分布', 'Exact Bessel 2D Fraunhofer diffraction intensity') },
+    { key: 'x₁', val: '3.8317', formula: t('一阶贝塞尔函数 J₁(x) = 0 首个非零根', 'First positive root of Bessel function J₁(x) = 0') },
+    { key: 'FFT', val: t('2D 标量衍射', '2D Scalar FFT'), formula: t('角谱 / 菲涅耳传递函数自由空间演化', 'Angular-spectrum / Fresnel scalar wave propagation') },
   ];
 }
 
 let lastRenderedChapter = -1;
+let lastHudSnapshot = null;
 let hudValNodes = [];
 let hudKeyNodes = [];
 let hudItemNodes = [];
@@ -227,16 +232,18 @@ function ensureHudDom() {
   });
 }
 
-function renderHud(snapshot) {
-  if (!hudEl) return;
+function renderHud(snapshot, forceChapterRefresh = false) {
+  if (!hudEl || !snapshot) return;
+  lastHudSnapshot = snapshot;
   ensureHudDom();
   const ch = snapshot.chapter;
   const cells = buildHudCells(snapshot);
 
-  if (ch !== lastRenderedChapter) {
+  if (ch !== lastRenderedChapter || forceChapterRefresh) {
+    const changed = ch !== lastRenderedChapter;
     lastRenderedChapter = ch;
     const meta = CHAPTER_LABELS[ch] || CHAPTER_LABELS[0];
-    if (hudChapterNode) hudChapterNode.textContent = `${meta.code} · ${meta.name}`;
+    if (hudChapterNode) hudChapterNode.textContent = `${meta.code} · ${t(meta.zh, meta.en)}`;
     for (let i = 0; i < hudItemNodes.length; i++) {
       const cell = cells[i];
       if (!cell) continue;
@@ -245,7 +252,7 @@ function renderHud(snapshot) {
       hudItemNodes[i].setAttribute('aria-label', `${cell.key}: ${cell.val} (${cell.formula})`);
     }
     syncChapterUI(ch);
-    if (audio.enabled) audio.ping(440 + ch * 72, 0.2);
+    if (changed && audio.enabled) audio.ping(440 + ch * 72, 0.2);
   }
 
   for (let i = 0; i < hudValNodes.length; i++) {
@@ -258,6 +265,15 @@ function renderHud(snapshot) {
     hudFormulaNode.textContent = cells[activeFormulaIdx].formula;
   }
 }
+
+window.addEventListener('beamweft:lang', () => {
+  syncAudioBtn?.();
+  if (lastHudSnapshot) renderHud(lastHudSnapshot, true);
+  else if (hudChapterNode) {
+    const meta = CHAPTER_LABELS[0];
+    hudChapterNode.textContent = `${meta.code} · ${t(meta.zh, meta.en)}`;
+  }
+});
 
 function syncChapterUI(activeIdx) {
   for (const btn of railButtons) {

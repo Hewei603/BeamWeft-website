@@ -2,6 +2,8 @@
   const $ = id => document.getElementById(id);
   const fmt = (v, d = 4) => (Number.isFinite(v) ? Number(v.toPrecision(d)).toString() : '—');
   const kpi = (val, lbl) => `<div class="kpi-box"><strong>${val}</strong><span>${lbl}</span></div>`;
+  const isEn = () => document.documentElement.dataset.lang === 'en' || document.documentElement.lang === 'en';
+  const tr = (zh, en) => (isEn() ? en : zh);
 
   // Tab switching
   const tabs = [...document.querySelectorAll('.calc-tab')];
@@ -43,12 +45,12 @@
     const theta2_mrad = (m2 * wl_mm / (Math.PI * w02)) * 1000;
 
     $('g-kpis').innerHTML = [
-      kpi(`${fmt(zR1, 4)} mm`, '入射瑞利长度 z_R'),
-      kpi(`${fmt(w_lens, 4)} mm`, '透镜处光斑半径 w(d₁)'),
-      kpi(`${w02 < 0.5 ? fmt(w02 * 1000, 4) + ' µm' : fmt(w02, 4) + ' mm'}`, '像方束腰半径 w₀\''),
-      kpi(`${fmt(d2, 4)} mm`, d2 >= 0 ? '像方束腰距透镜 d₂' : '虚束腰位置 d₂ (发散)'),
-      kpi(`${fmt(zR2, 4)} mm`, '像方瑞利长度 z_R\''),
-      kpi(`${fmt(theta2_mrad, 4)} mrad`, '像方远场半发散角 θ\' (入 ' + fmt(theta1_mrad, 3) + ')'),
+      kpi(`${fmt(zR1, 4)} mm`, tr('入射瑞利长度 z_R', 'Input Rayleigh range z_R')),
+      kpi(`${fmt(w_lens, 4)} mm`, tr('透镜处光斑半径 w(d₁)', 'Spot radius at lens w(d₁)')),
+      kpi(`${w02 < 0.5 ? fmt(w02 * 1000, 4) + ' µm' : fmt(w02, 4) + ' mm'}`, tr('像方束腰半径 w₀\'', 'Output waist radius w₀\'')),
+      kpi(`${fmt(d2, 4)} mm`, d2 >= 0 ? tr('像方束腰距透镜 d₂', 'Waist distance from lens d₂') : tr('虚束腰位置 d₂ (发散)', 'Virtual waist position d₂ (diverging)')),
+      kpi(`${fmt(zR2, 4)} mm`, tr('像方瑞利长度 z_R\'', 'Output Rayleigh range z_R\'')),
+      kpi(`${fmt(theta2_mrad, 4)} mrad`, tr('像方远场半发散角 θ\' (入 ' + fmt(theta1_mrad, 3) + ')', 'Output half-divergence θ\' (in ' + fmt(theta1_mrad, 3) + ')')),
     ].join('');
 
     // Render crisp live SVG beam envelope
@@ -109,10 +111,10 @@
     const wl_mm = wl_nm * 1e-6;
 
     $('c-status').innerHTML = stable
-      ? `<span class="calc-status ok">● 稳定腔 (0 &lt; g₁g₂ = ${fmt(prod, 4)} &lt; 1)</span>`
+      ? `<span class="calc-status ok">${tr(`● 稳定腔 (0 &lt; g₁g₂ = ${fmt(prod, 4)} &lt; 1)`, `● Stable Cavity (0 &lt; g₁g₂ = ${fmt(prod, 4)} &lt; 1)`)}</span>`
       : marginal
-        ? `<span class="calc-status warn">▲ 临界稳定边界 (g₁g₂ = ${fmt(prod, 4)})</span>`
-        : `<span class="calc-status warn">✕ 非稳腔 (g₁g₂ = ${fmt(prod, 4)} 超出 (0, 1))</span>`;
+        ? `<span class="calc-status warn">${tr(`▲ 临界稳定边界 (g₁g₂ = ${fmt(prod, 4)})`, `▲ Marginal Stability Boundary (g₁g₂ = ${fmt(prod, 4)})`)}</span>`
+        : `<span class="calc-status warn">${tr(`✕ 非稳腔 (g₁g₂ = ${fmt(prod, 4)} 超出 (0, 1))`, `✕ Unstable Cavity (g₁g₂ = ${fmt(prod, 4)} outside (0, 1))`)}</span>`;
 
     let w1 = NaN, w2 = NaN, w0 = NaN, z1 = NaN;
     if (stable) {
@@ -122,14 +124,14 @@
       w0 = Math.sqrt((L * wl_mm / Math.PI) * Math.sqrt((prod * (1 - prod)) / (denom * denom)));
       z1 = (L * g2 * (1 - g1)) / denom;
     }
-    const fmtR = v => !Number.isFinite(v) ? '失稳' : (v < 0.8 ? fmt(v * 1000, 4) + ' µm' : fmt(v, 4) + ' mm');
+    const fmtR = v => !Number.isFinite(v) ? tr('失稳', 'Unstable') : (v < 0.8 ? fmt(v * 1000, 4) + ' µm' : fmt(v, 4) + ' mm');
     $('c-kpis').innerHTML = [
       kpi(fmt(g1, 4), 'g₁ = 1 − L/R₁'),
       kpi(fmt(g2, 4), 'g₂ = 1 − L/R₂'),
-      kpi(fmt(prod, 4), '稳区乘积 g₁g₂'),
-      kpi(fmtR(w1), 'M1 镜面基模半径 w₁'),
-      kpi(fmtR(w2), 'M2 镜面基模半径 w₂'),
-      kpi(fmtR(w0), `腔内束腰 w₀ (${Number.isFinite(z1) ? '距 M1 ' + fmt(z1, 3) + ' mm' : '—'})`),
+      kpi(fmt(prod, 4), tr('稳区乘积 g₁g₂', 'Stability product g₁g₂')),
+      kpi(fmtR(w1), tr('M1 镜面基模半径 w₁', 'TEM₀₀ spot radius at M1 w₁')),
+      kpi(fmtR(w2), tr('M2 镜面基模半径 w₂', 'TEM₀₀ spot radius at M2 w₂')),
+      kpi(fmtR(w0), tr(`腔内束腰 w₀ (${Number.isFinite(z1) ? '距 M1 ' + fmt(z1, 3) + ' mm' : '—'})`, `Intracavity waist w₀ (${Number.isFinite(z1) ? fmt(z1, 3) + ' mm from M1' : '—'})`)),
     ].join('');
 
     // Draw g1-g2 stability diagram
@@ -184,7 +186,7 @@
     const sin_i = Math.sin(aoi_deg * Math.PI / 180);
     const sin_d = wl / d - sin_i;
     if (Math.abs(sin_d) >= 1) {
-      $('t-status').innerHTML = `<span class="calc-status warn">✕ m=1 衍射级不存在（|λ/d − sin θ_i| = ${fmt(Math.abs(sin_d), 3)} ≥ 1），请增大入射角或减小刻线密度。</span>`;
+      $('t-status').innerHTML = `<span class="calc-status warn">${tr(`✕ m=1 衍射级不存在（|λ/d − sin θ_i| = ${fmt(Math.abs(sin_d), 3)} ≥ 1），请增大入射角或减小刻线密度。`, `✕ No m=1 diffraction order (|λ/d − sin θ_i| = ${fmt(Math.abs(sin_d), 3)} ≥ 1); increase incidence angle or reduce groove density.`)}</span>`;
       $('t-kpis').innerHTML = '';
       return;
     }
@@ -199,13 +201,13 @@
     const tod_fs3 = tod_s3 * 1e45;
     const tau_out_fs = tau0_fs * Math.sqrt(1 + (4 * Math.LN2 * Math.abs(gdd_fs2) / (tau0_fs * tau0_fs)) ** 2);
 
-    $('t-status').innerHTML = `<span class="calc-status ok">● m = +1 级衍射有效 · Littrow 角 ${fmt(littrow_deg, 4)}°</span>`;
+    $('t-status').innerHTML = `<span class="calc-status ok">${tr(`● m = +1 级衍射有效 · Littrow 角 ${fmt(littrow_deg, 4)}°`, `● m = +1 diffraction order active · Littrow angle ${fmt(littrow_deg, 4)}°`)}</span>`;
     $('t-kpis').innerHTML = [
-      kpi(`${fmt(diff_deg, 4)}°`, '一级衍射角 θ_d'),
-      kpi(`${Math.round(gdd_fs2).toLocaleString()} fs²`, '总二阶色散 GDD'),
-      kpi(`${Math.round(tod_fs3).toLocaleString()} fs³`, '总三阶色散 TOD'),
-      kpi(`${fmt(tod_fs3 / gdd_fs2, 4)} fs`, 'TOD / GDD 比值'),
-      kpi(tau_out_fs >= 1000 ? `${fmt(tau_out_fs / 1000, 4)} ps` : `${fmt(tau_out_fs, 4)} fs`, `输出脉冲宽度 (${fmt(tau_out_fs / tau0_fs, 3)}×)`),
+      kpi(`${fmt(diff_deg, 4)}°`, tr('一级衍射角 θ_d', '1st-order diffraction angle θ_d')),
+      kpi(`${Math.round(gdd_fs2).toLocaleString()} fs²`, tr('总二阶色散 GDD', 'Total GDD')),
+      kpi(`${Math.round(tod_fs3).toLocaleString()} fs³`, tr('总三阶色散 TOD', 'Total TOD')),
+      kpi(`${fmt(tod_fs3 / gdd_fs2, 4)} fs`, tr('TOD / GDD 比值', 'TOD / GDD ratio')),
+      kpi(tau_out_fs >= 1000 ? `${fmt(tau_out_fs / 1000, 4)} ps` : `${fmt(tau_out_fs, 4)} fs`, tr(`输出脉冲宽度 (${fmt(tau_out_fs / tau0_fs, 3)}×)`, `Output pulse width (${fmt(tau_out_fs / tau0_fs, 3)}×)`)),
     ].join('');
   }
 
@@ -224,42 +226,50 @@
     if (proc === 'shg') {
       out_nm = wl1 / 2;
       qLimit = 100;
-      desc = `倍频 SHG：${fmt(wl1, 5)} nm → ${fmt(out_nm, 5)} nm`;
+      desc = tr(`倍频 SHG：${fmt(wl1, 5)} nm → ${fmt(out_nm, 5)} nm`, `SHG: ${fmt(wl1, 5)} nm → ${fmt(out_nm, 5)} nm`);
     } else if (proc === 'sfg') {
       if (!(wl2 > 0)) return;
       out_nm = 1 / (1 / wl1 + 1 / wl2);
       qLimit = 100;
-      desc = `和频 SFG：${fmt(wl1, 5)} nm + ${fmt(wl2, 5)} nm → ${fmt(out_nm, 5)} nm`;
+      desc = tr(`和频 SFG：${fmt(wl1, 5)} nm + ${fmt(wl2, 5)} nm → ${fmt(out_nm, 5)} nm`, `SFG: ${fmt(wl1, 5)} nm + ${fmt(wl2, 5)} nm → ${fmt(out_nm, 5)} nm`);
     } else if (proc === 'dfg') {
       if (!(wl2 > wl1)) {
-        $('n-status').innerHTML = `<span class="calc-status warn">✕ 差频/参量放大要求信号波长 λ₂ 严格大于泵浦波长 λ₁。</span>`;
+        $('n-status').innerHTML = `<span class="calc-status warn">${tr('✕ 差频/参量放大要求信号波长 λ₂ 严格大于泵浦波长 λ₁。', '✕ DFG/OPA requires signal wavelength λ₂ > pump wavelength λ₁.')}</span>`;
         $('n-kpis').innerHTML = '';
         return;
       }
       out_nm = 1 / (1 / wl1 - 1 / wl2);
       qLimit = (wl1 / out_nm) * 100;
-      desc = `差频 DFG/OPA：泵浦 ${fmt(wl1, 5)} nm − 信号 ${fmt(wl2, 5)} nm → 闲频 ${fmt(out_nm, 5)} nm`;
+      desc = tr(`差频 DFG/OPA：泵浦 ${fmt(wl1, 5)} nm − 信号 ${fmt(wl2, 5)} nm → 闲频 ${fmt(out_nm, 5)} nm`, `DFG/OPA: Pump ${fmt(wl1, 5)} nm − Signal ${fmt(wl2, 5)} nm → Idler ${fmt(out_nm, 5)} nm`);
     } else {
       const wn_out = 1e7 / wl1 - shift;
       if (!(wn_out > 0)) {
-        $('n-status').innerHTML = `<span class="calc-status warn">✕ 拉曼频移超过泵浦光子波数。</span>`;
+        $('n-status').innerHTML = `<span class="calc-status warn">${tr('✕ 拉曼频移超过泵浦光子波数。', '✕ Raman shift exceeds pump wavenumber.')}</span>`;
         $('n-kpis').innerHTML = '';
         return;
       }
       out_nm = 1e7 / wn_out;
       qLimit = (wl1 / out_nm) * 100;
-      desc = `受激拉曼 SRS：${fmt(wl1, 5)} nm − ${shift} cm⁻¹ → 一阶 Stokes ${fmt(out_nm, 5)} nm`;
+      desc = tr(`受激拉曼 SRS：${fmt(wl1, 5)} nm − ${shift} cm⁻¹ → 一阶 Stokes ${fmt(out_nm, 5)} nm`, `SRS: ${fmt(wl1, 5)} nm − ${shift} cm⁻¹ → 1st Stokes ${fmt(out_nm, 5)} nm`);
     }
     const freq_THz = 299792.458 / out_nm;
     const eV = hc_eV_nm / out_nm;
     $('n-status').innerHTML = `<span class="calc-status ok">● ${desc}</span>`;
     $('n-kpis').innerHTML = [
-      kpi(`${fmt(out_nm, 6)} nm`, '输出中心波长 λ_out'),
-      kpi(`${fmt(freq_THz, 5)} THz`, '输出光频率 ν'),
-      kpi(`${fmt(eV, 4)} eV`, '单光子能量 hν'),
-      kpi(`${fmt(qLimit, 4)} %`, 'Manley–Rowe 单光子量子效率上限'),
+      kpi(`${fmt(out_nm, 6)} nm`, tr('输出中心波长 λ_out', 'Output wavelength λ_out')),
+      kpi(`${fmt(freq_THz, 5)} THz`, tr('输出光频率 ν', 'Optical frequency ν')),
+      kpi(`${fmt(eV, 4)} eV`, tr('单光子能量 hν', 'Photon energy hν')),
+      kpi(`${fmt(qLimit, 4)} %`, tr('Manley–Rowe 单光子量子效率上限', 'Manley–Rowe quantum efficiency limit')),
     ].join('');
   }
+
+  function updateAll() {
+    updateGaussian();
+    updateCavity();
+    updateGrating();
+    updateNonlinear();
+  }
+  window.addEventListener('beamweft:lang', updateAll);
 
   ['g-wl', 'g-m2', 'g-w0', 'g-d1', 'g-f'].forEach(id => $(id).addEventListener('input', updateGaussian));
   ['c-wl', 'c-L', 'c-R1', 'c-R2'].forEach(id => $(id).addEventListener('input', updateCavity));
