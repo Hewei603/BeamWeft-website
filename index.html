@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c100d">
+  <meta name="theme-color" content="#050807">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BeamWeft">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="BeamWeft · 激光谐振腔与全链路光学仿真工作台 &amp; AI MCP 工具箱">
+  <meta property="og:title" content="BeamWeft · 开源通用激光与光学系统仿真工作台 &amp; AI MCP 物理引擎">
   <meta property="og:description" content="Apache-2.0 开源通用激光与光学系统仿真工作台：自由搭建单程/驻波/环形光路，内置 64 项跨物理域确定性求解器、13 项 MCP/CLI 工具与出版级出图，Windows 预编译版免激活离线直用。">
   <meta name="description" content="BeamWeft 开源通用激光与光学仿真工作台（Apache-2.0）：支持任意波长与光路拓扑，内置 64 项双精度物理求解器，覆盖近轴高斯光束与谐振腔、热透镜与激光动力学、非线性频率转换、超快色散、TMM 薄膜镀膜与 2D 菲涅耳衍射；免费提供 Windows 桌面端、13 项 MCP/CLI AI 工具箱与完整 GitHub 源码。">
   <meta name="twitter:card" content="summary_large_image">
@@ -101,25 +101,19 @@
   }
   </script>
   <link rel="preload" href="./assets/barlowcondensed-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/ibmplexmono-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/icon-192.png" as="image" type="image/png">
   <link rel="stylesheet" href="./site.css">
-  <link rel="stylesheet" href="./scan.css">
+  <link rel="stylesheet" href="./one-beam.css">
   <link rel="stylesheet" href="./instrument.css">
-  <link rel="stylesheet" href="./field.css">
-  <link rel="stylesheet" href="./pointer-optics.css">
   <noscript><style>#laboratory { display: none }</style></noscript>
-  <script type="module" src="./optical-scene.js"></script>
+  <script type="module" src="./one-beam.js"></script>
   <script type="module" src="./instrument.js"></script>
   <script type="module" src="./site.js"></script>
-  <script type="module" src="./scan.js"></script>
-  <script type="module" src="./cinema.js"></script>
-  <script type="module" src="./field.js"></script>
-  <script type="module" src="./pointer-optics.js"></script>
-  <script type="module" src="./hero-stage.js"></script>
-<link rel="canonical" href="https://beamweft.com/">
+  <link rel="canonical" href="https://beamweft.com/">
   <meta property="og:url" content="https://beamweft.com/">
-  <meta property="og:image" content="https://beamweft.com/assets/hero/laser-still.webp">
-  <meta name="twitter:image" content="https://beamweft.com/assets/hero/laser-still.webp">
+  <meta property="og:image" content="https://beamweft.com/assets/hero/one-beam-og.webp">
+  <meta name="twitter:image" content="https://beamweft.com/assets/hero/one-beam-og.webp">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -133,41 +127,132 @@
   <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
   <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="sound-on-icon" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="sound-off-icon" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6m0-6-5 6"/></symbol>
 </svg>
 <header class="top" id="top">
   <div class="nav-shell">
     <a class="wordmark" href="#top" aria-label="BeamWeft 回首页"><img class="wordmark-icon" src="./assets/icon-192.png" alt="" width="34" height="34" fetchpriority="high" decoding="sync"><span>BeamWeft</span></a>
     <nav id="primary-nav" aria-label="主导航"><a href="#workbench">工作台</a><a href="./kb/">知识库</a><a href="./tools/">在线计算器</a><a href="./benchmarks/">基准验证</a><a href="#downloads">免费下载</a><a href="https://github.com/Hewei603/BeamWeft" target="_blank" rel="noreferrer">GitHub 源码</a><a href="#community">开源与交流</a></nav>
     <div class="nav-actions">
+      <button class="audio-control" type="button" data-audio hidden aria-pressed="false" title="开启或关闭光学合成声景（默认关闭）"><svg class="icon" aria-hidden="true"><use href="#sound-off-icon"/></svg><span>声景</span></button>
       <button class="motion-control" type="button" data-motion hidden aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg><span>暂停动效</span></button>
       <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="展开导航菜单"><svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg><span>菜单</span></button>
     </div>
   </div>
 </header>
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title" data-optical-hero data-optical-path=".24,.565,.99,.467" data-optical-path-mobile="0,.557,.985,.465">
-    <div class="hero-art"><picture><source media="(max-width: 720px)" srcset="./assets/optic-assembly-mobile.webp"><img src="./assets/optic-assembly.webp" alt="" data-optical-art width="1914" height="822" fetchpriority="high"></picture>
-      <video muted loop playsinline preload="none" aria-hidden="true" data-optical-film data-desktop="./assets/optic-motion.mp4" data-mobile="./assets/optic-motion-mobile.mp4"></video>
-    </div>
-    <div data-optical-scan aria-hidden="true"></div>
-    <canvas class="scene" data-optical-scene aria-hidden="true"></canvas>
-    <div class="laser-stage" data-laser-stage aria-hidden="true"></div>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-in">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse-mark" aria-hidden="true"></span>APACHE-2.0 开源免费 · 64 项确定性激光求解器 · 13 项 MCP 工具</p>
-        <h1 id="hero-title" aria-label="BeamWeft — 开源确定性激光谐振腔与全链路光学仿真工作台及 AI MCP 物理引擎"><span aria-hidden="true">BEAM</span><i aria-hidden="true">WEFT</i></h1>
-        <p class="hero-lede">从一束光，到一套光学系统。</p>
-        <p class="hero-desc">面向任意波长与光路拓扑的通用开源光学仿真平台：在独立桌面自由实验台（曜石暗 / 陶瓷亮双主题）手搭单程光路、谐振腔与多级系统，或接入你常用的 AI Agent，统一完成高斯光束与热腔分析、激光动力学、非线性频率转换、超快色散、薄膜镀膜、二维衍射及实测光束拟合，免激活纯本地离线运行。</p>
-        <div class="hero-actions">
-          <a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>免费下载 Windows 版</a>
-          <a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>获取 AI 工具箱</a>
-          <a class="btn ghost" href="https://github.com/Hewei603/BeamWeft" target="_blank" rel="noreferrer">GitHub 源码 ↗</a>
+  <!-- ========================================================================
+       ONE BEAM — Unified Real-Time Physics WebGL Stage & 6-Chapter Narrative
+       ======================================================================== -->
+  <div class="beam-universe" data-beam-universe>
+    <div class="beam-sticky">
+      <div class="beam-stage" data-one-beam-stage aria-hidden="true"></div>
+      <div class="beam-veil" aria-hidden="true"></div>
+
+      <nav class="beam-rail" aria-label="光束物理章节">
+        <button type="button" data-rail-chapter="0" aria-label="00 相干光束诞生">00</button>
+        <button type="button" data-rail-chapter="1" aria-label="01 近轴 ABCD 与高斯包络">01</button>
+        <button type="button" data-rail-chapter="2" aria-label="02 谐振腔与热透镜">02</button>
+        <button type="button" data-rail-chapter="3" aria-label="03 非线性频率转换">03</button>
+        <button type="button" data-rail-chapter="4" aria-label="04 超快色散与脉冲压缩">04</button>
+        <button type="button" data-rail-chapter="5" aria-label="05 二维艾里衍射光场">05</button>
+      </nav>
+
+      <div class="beam-hud" data-beam-hud role="region" aria-label="实时光学物理引擎读数">
+        <div class="hud-formula" data-hud-formula role="tooltip" aria-live="polite"></div>
+        <div class="hud-chapter"><i class="hud-dot" aria-hidden="true"></i><span data-hud-chapter lang="en">00 · COHERENT IGNITION</span></div>
+        <div class="hud-metrics">
+          <button type="button" class="hud-metric" data-hud-metric data-formula="TEM₀₀ 基模相干光波长"><span class="hud-k" lang="en">λ</span><span class="hud-v" lang="en">532.0 nm</span></button>
+          <button type="button" class="hud-metric" data-hud-metric data-formula="薄透镜轴向坐标（焦距 f = 108 mm）"><span class="hud-k" lang="en">z_lens</span><span class="hud-v" lang="en">510 mm</span></button>
+          <button type="button" class="hud-metric" data-hud-metric data-formula="1/q′ = 1/q − 1/f · 聚焦后精确束腰半径"><span class="hud-k" lang="en">w₀′</span><span class="hud-v" lang="en">58.2 µm</span></button>
+          <button type="button" class="hud-metric" data-hud-metric data-formula="z_R′ = π w₀′² / λ · 聚焦瑞利长度"><span class="hud-k" lang="en">z_R′</span><span class="hud-v" lang="en">20.0 mm</span></button>
         </div>
       </div>
-      <button type="button" class="scan-toggle" data-scan-toggle aria-pressed="false" hidden>扫描镜组</button>
     </div>
-  </section>
+
+    <div class="beam-track">
+      <!-- Chapter 00: Hero -->
+      <section class="beam-hero" data-beam-chapter="0" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="beam-hero-copy">
+            <p class="eyebrow"><span class="pulse-mark" aria-hidden="true"></span>APACHE-2.0 开源 · 64 项确定性激光求解器 · 13 项 MCP 工具</p>
+            <h1 id="hero-title" aria-label="BeamWeft — 开源确定性激光谐振腔与全链路光学仿真工作台及 AI MCP 物理引擎"><span aria-hidden="true">BEAM</span><i aria-hidden="true">WEFT</i></h1>
+            <p class="hero-lede">从一束光，到一套光学系统。</p>
+            <p class="hero-desc">面向任意波长与光路拓扑的通用开源光学仿真平台——在自由实验台手搭单程光路、谐振腔与多级整机，或交由 AI Agent 调用双精度物理内核纯本地离线实算。</p>
+            <div class="hero-actions">
+              <a class="btn primary" data-download="desktop" href="https://github.com/Hewei603/BeamWeft-website/releases/download/v1.9.1/BeamWeft-Setup-x64.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>免费下载 Windows 版</a>
+              <a class="btn secondary" data-download="toolkit" href="./skills/beamweft-agent-toolkit/"><svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>获取 AI 工具箱</a>
+              <a class="hero-source-link" href="https://github.com/Hewei603/BeamWeft" target="_blank" rel="noreferrer">GitHub 源码 ↗</a>
+            </div>
+            <p class="beam-hint" aria-hidden="true"><i></i>移动鼠标滑动透镜 · 点击发射光学脉冲 · 向下滚动穿越 5 个物理域</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 01: Paraxial ABCD -->
+      <article class="beam-chapter" id="story-abcd" data-beam-chapter="1" aria-labelledby="ch1-title">
+        <div class="container">
+          <div class="chapter-card">
+            <p class="chapter-index" lang="en">01 / 05 <span>· PARAXIAL ABCD</span></p>
+            <h2 id="ch1-title">近轴传播与精确高斯包络。</h2>
+            <p>每一片透镜、介质界面与自由空间都由复数 <code>q</code> 参数与双精度 ABCD 矩阵精确推演，实时给出 <code>1/e²</code> 束腰、瑞利长度与焦散演化，冷腔基准与 reZonator 2 对拍误差 ≤ 8×10⁻¹⁶。</p>
+            <div class="chapter-tags"><span>ABCD 矩阵</span><span>复数 q 参数</span><span>斜入射像散</span><span>M² 焦散拟合</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 02: Thermal Resonator -->
+      <article class="beam-chapter" id="story-resonator" data-beam-chapter="2" aria-labelledby="ch2-title">
+        <div class="container">
+          <div class="chapter-card">
+            <p class="chapter-index" lang="en">02 / 05 <span>· THERMAL RESONATOR</span></p>
+            <h2 id="ch2-title">谐振腔稳定区与热光闭环。</h2>
+            <p>平面腔、球面腔、折叠腔与环形腔统一在自由实验台内求解；端泵热透镜焦距与腔内基模光斑自洽迭代，实时扫描 1D/2D 稳定区、热失稳边界与主被动调 Q 脉冲动力学。</p>
+            <div class="chapter-tags"><span>驻波 / 环形腔</span><span>光热固定点</span><span>2D 稳区图</span><span>调 Q 速率方程</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 03: Nonlinear Frequency Conversion -->
+      <article class="beam-chapter" id="story-nonlinear" data-beam-chapter="3" aria-labelledby="ch3-title">
+        <div class="container">
+          <div class="chapter-card">
+            <p class="chapter-index" lang="en">03 / 05 <span>· NONLINEAR OPTICS</span></p>
+            <h2 id="ch3-title">通用晶体相位匹配与波长变换。</h2>
+            <p>输入任意单轴或双轴非线性晶体，自动搜索相位匹配角与温控接收带宽，耦合空间走离、衍射与能量耗尽，覆盖 SHG、SFG、DFG、OPA、OPO 与受激拉曼全过程。</p>
+            <div class="chapter-tags"><span>SHG / SFG / DFG</span><span>OPA / OPO</span><span>受激拉曼</span><span>Manley–Rowe 守恒</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 04: Ultrafast Dispersion & Coatings -->
+      <article class="beam-chapter" id="story-ultrafast" data-beam-chapter="4" aria-labelledby="ch4-title">
+        <div class="container">
+          <div class="chapter-card">
+            <p class="chapter-index" lang="en">04 / 05 <span>· ULTRAFAST &amp; COATINGS</span></p>
+            <h2 id="ch4-title">超快脉冲色散与多层介质膜。</h2>
+            <p>从平行光栅对 GDD/TOD 展宽压缩、GNLSE 孤子与自相位调制演化，到多层介质膜传输矩阵 TMM 偏振反射谱与 Frantz–Nodvik 饱和放大，全部在同一套工程中无缝串联。</p>
+            <div class="chapter-tags"><span>光栅 CPA</span><span>GNLSE 脉宽</span><span>TMM 薄膜镀膜</span><span>MOPA 脉冲放大</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 05: 2D Scalar Diffraction -->
+      <article class="beam-chapter" id="story-diffraction" data-beam-chapter="5" aria-labelledby="ch5-title">
+        <div class="container">
+          <div class="chapter-card">
+            <p class="chapter-index" lang="en">05 / 05 <span>· SCALAR DIFFRACTION</span></p>
+            <h2 id="ch5-title">突破近轴，直见二维衍射光场。</h2>
+            <p>当光束穿过硬边光阑、相位掩模或存在强像差时，2D 标量菲涅耳 FFT 与角谱传播接管演化，真实还原近场波纹、焦面艾里斑与远场旁瓣环，并支持实测相机 D4σ 光斑分析。</p>
+            <div class="chapter-tags"><span>2D 菲涅耳 FFT</span><span>角谱传播</span><span>艾里衍射环</span><span>D4σ 光斑分析</span></div>
+            <a class="chapter-cta" href="#laboratory">↓ 亲手调试下方互动谐振腔</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
   <section class="telemetry-bar" aria-label="核心物理与系统指标">
     <div class="container telemetry-grid">
       <div class="telem-cell"><strong lang="en">64</strong><span>确定性激光与光学求解器</span></div>
@@ -176,12 +261,18 @@
       <div class="telem-cell"><strong lang="en">APACHE-2.0</strong><span>完全开源免费 · 纯本地离线</span></div>
     </div>
   </section>
-  <section class="lab section" id="laboratory" aria-label="谐振腔互动演示">
-    <canvas class="ambient-field" data-field="cavity" aria-hidden="true"></canvas>
+
+  <section class="lab section" id="laboratory" aria-labelledby="lab-title">
     <div class="container">
+      <div class="section-top"><p class="section-label" lang="en">HANDS-ON RESONATOR LAB</p><span class="section-rule"></span></div>
+      <div class="section-intro">
+        <h2 id="lab-title">现在，亲手调一台<span>谐振腔。</span></h2>
+        <p>直接在浏览器中拖动腔镜曲率、腔长与晶体位置，实时观察 ABCD 往返稳态基模、<code>g₁g₂</code> 稳定岛与高阶像散演化——无需安装，纯客户端即时计算。</p>
+      </div>
       <div data-instrument></div>
     </div>
   </section>
+
   <section class="bench section" id="workbench" aria-labelledby="bench-title">
     <div class="container">
       <div class="section-top"><p class="section-label" lang="en">THE WORKBENCH &amp; VISUALS</p><span class="section-rule"></span></div>
@@ -201,8 +292,8 @@
       </div>
     </div>
   </section>
+
   <section class="downloads section" id="downloads" aria-labelledby="downloads-title">
-    <canvas class="ambient-field" data-field="diffraction" aria-hidden="true"></canvas>
     <div class="container"><div class="section-top"><p class="section-label" lang="en">FREE &amp; OPEN SOURCE</p><span class="section-rule"></span></div>
       <div class="section-intro"><h2 id="downloads-title">预编译安装包与<span>开源源码。</span></h2><p>同一套 64 项确定性激光物理引擎按 <strong>Apache-2.0</strong> 协议完全开源。官网直接提供免配置、免激活的预编译安装包；科研复现或二次开发可直接访问 GitHub 源码仓库，<code>.beamweft</code> 工程文件双向互通。</p></div>
       <div class="product-list">
@@ -213,6 +304,7 @@
       </div>
     </div>
   </section>
+
   <div id="purchase" aria-hidden="true"></div>
   <section class="purchase section" id="community" aria-labelledby="purchase-title">
     <div class="container">
